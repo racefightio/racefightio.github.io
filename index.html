@@ -64,7 +64,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 #showcar{display:block;width:320px;height:180px}
 .tab,.tabonly{display:none!important}.touch .tab{display:inline!important}.touch .tabonly{display:flex!important}.touch .pc{display:none}#tiltNote{font-size:14px;color:var(--sun)}#tiltNote:empty{display:none!important}
 .tilting #stick{display:none}.tilting #fireZone{width:100%}
-@media(max-height:760px){#showcar{width:249px;height:140px}}
+@media(max-height:900px){#showcar{width:196px;height:110px}#menu{gap:8px;padding:10px 16px}.logo{font-size:clamp(44px,min(11.5vw,12.5vh),124px)}#menu .cta{font-size:28px;padding:7px 52px 9px}.diff button,#name,.pill{padding-top:6px;padding-bottom:6px}}
 @media(max-width:430px){#showcar{width:230px;height:129px}}
 .picks{display:flex;gap:8px 12px;flex-wrap:wrap;justify-content:center}
 .diff{display:flex;gap:6px;background:var(--ink);padding:5px;border-radius:16px}
@@ -83,14 +83,23 @@ kbd{font:inherit;font-size:12px;background:var(--paper);color:var(--ink);border-
 #pit li{display:flex;gap:6px;align-items:center;padding:4px 9px;border-radius:9px;background:#efe7d6}#pit li.me{background:var(--sun)}#pit li em{margin-left:auto;font-style:normal;color:#a86400}
 #pit li i{width:13px;height:13px;border-radius:4px;border:2px solid var(--ink)}
 #endArt{font-size:64px;line-height:1}
-.endstats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.endstats div{background:#efe7d6;border-radius:12px;padding:7px 14px;font-size:12px}.endstats b{display:block;font-size:22px}
-#end.win{background:var(--sun)}#end.win .endstats div{background:#fff3c4}
+#end.win{background:var(--sun)}
+#endScore{font-size:22px!important}
+#end,#board{max-height:92vh;top:50%;width:min(94vw,500px)}#endArt{font-size:44px}
+.tablebox{width:100%;overflow:auto;min-height:70px;flex:0 1 auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:11px;color:#5d5280;padding:0 6px;text-align:right}td{background:#efe7d6;padding:5px 6px;text-align:right}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radius:9px 0 0 9px}td:last-child{border-radius:0 9px 9px 0}
+#end.win td{background:#fff3c4}tr.me td,#end.win tr.me td{background:#2fc4ff}td i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+#name{font:inherit;font-size:16px;width:190px;padding:9px 14px;border:4px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text;touch-action:manipulation}#name:focus{outline:4px solid var(--sky)}
+.pill{background:var(--ink);color:#fff;border-radius:16px;padding:9px 16px;font-size:15px}
 @media(max-width:760px),(max-height:520px){
   .up{width:68px;padding:28px 2px 5px;text-align:center}.up .ic{left:0;right:0;top:4px;font-size:18px;text-align:center}.up .nm{font-size:10px}.up .lv{font-size:10px}.up .pr{font-size:14px}.up kbd{display:none}#shop{gap:5px}
   .chip{font-size:15px;padding:4px 10px}.coin{font-size:20px}.coin i{width:20px;height:20px}#clock{min-width:96px;padding:2px 12px}#clock b{font-size:24px}#feed{top:76px}
 }
 @media(pointer:coarse) and (min-width:761px) and (min-height:521px){#fire{width:140px;height:140px;font-size:26px;bottom:120px;right:44px}#stick i{left:130px;bottom:170px}.up{width:148px;padding:14px 8px 14px 50px}.up kbd{display:none}.up{width:132px;padding-left:44px}#corner button{width:58px;height:58px}.touch #boost{width:104px;height:104px;right:62px;bottom:276px}}
-@media(max-height:520px){.how,.tag{display:none}.screen{gap:7px}#showcar{width:160px;height:90px}.cta{font-size:24px;padding:6px 44px 8px}.stats{display:none}.panel{top:42%;max-height:80vh;padding:12px 18px}#endArt{display:none}#fire{bottom:24px;width:92px;height:92px}#stick i{bottom:86px}.touch #boost{width:68px;height:68px;right:34px;bottom:126px}#boost b{font-size:20px}#boost span{font-size:10px}}
+@media(max-height:520px){.how,.tag{display:none}.screen{gap:7px}#showcar{width:160px;height:90px}.cta{font-size:24px;padding:6px 44px 8px}.stats{display:none}.panel{top:42%;max-height:80vh;padding:12px 18px}#end,#board{top:50%;max-height:96vh;width:min(94vw,560px)}#end h2,#board h2{font-size:22px}td{padding:2px 6px}table{font-size:12px}#endArt{display:none}#fire{bottom:24px;width:92px;height:92px}#stick i{bottom:86px}.touch #boost{width:68px;height:68px;right:34px;bottom:126px}#boost b{font-size:20px}#boost span{font-size:10px}}
 @media(max-width:430px){.diff button{padding:9px 12px;font-size:14px}.garage{gap:6px}.garage button{width:44px;height:44px}.show{padding:4px 10px 8px}}
 @media(max-width:760px) and (orientation:portrait){#stick i{bottom:190px}#fire{bottom:130px}.touch #boost{bottom:254px;right:34px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#big span{animation:none}}
@@ -115,6 +124,7 @@ kbd{font:inherit;font-size:12px;background:var(--paper);color:var(--ink);border-
   <p class="by">Created by Millie &amp; Yehuda</p>
   <p class="tag">Grab coins. Power up. Be the last car standing!</p>
   <div class="garage"><button id="prev" aria-label="Previous car">◀</button><div class="show"><canvas id="showcar" width="640" height="360"></canvas><b id="carName"></b></div><button id="next" aria-label="Next car">▶</button></div>
+  <div class="picks"><input id="name" maxlength="12" placeholder="Your first name" aria-label="Your first name" autocomplete="off" autocapitalize="words" spellcheck="false"><button id="ranks" class="pill">🏆 Rankings</button></div>
   <div class="picks"><div id="diff" class="diff" role="group" aria-label="Difficulty"></div><div id="speed" class="diff" role="group" aria-label="Speed"><button data-k="slow">🐢 Slow</button><button data-k="fast">🐇 Fast</button><button data-k="super">🚀 Super Fast</button></div></div>
   <div id="steer" class="diff tabonly" role="group" aria-label="Steering"><button data-k="thumb">👍 Thumb</button><button data-k="tilt">🔄 Turn the iPad</button></div>
   <p id="tiltNote" class="tabonly" aria-live="polite"></p>
@@ -126,7 +136,8 @@ kbd{font:inherit;font-size:12px;background:var(--paper);color:var(--ink);border-
 
 <section id="pit" class="screen panel hidden"><h2>RACE OVER!</h2><p id="pitMsg"></p><ol id="pitList"></ol><p class="hint">Spend your coins below. The arena is next!</p><button id="pitGo" class="cta small">TO THE ARENA!</button></section>
 <section id="paused" class="screen panel hidden"><h2>PAUSED</h2><button id="resume" class="cta small">KEEP PLAYING</button><button class="ghost again">Restart</button><button class="ghost home">Main menu</button></section>
-<section id="end" class="screen panel hidden"><div id="endArt"></div><h2 id="endTitle"></h2><p id="endMsg"></p><div id="endStats" class="endstats"></div><button class="cta small again">NEW GAME</button><button id="watch" class="ghost">Watch who wins</button><button class="ghost home">Main menu</button></section>
+<section id="end" class="screen panel hidden"><div id="endArt"></div><h2 id="endTitle"></h2><p id="endMsg"></p><p id="endScore"></p><div class="tablebox"><table id="endTable"></table></div><button class="cta small again">NEW GAME</button><div class="row"><button id="watch" class="ghost">Watch who wins</button><button id="endRanks" class="ghost">🏆 Rankings</button><button class="ghost home">Main menu</button></div></section>
+<section id="board" class="screen panel hidden"><h2>🏆 RANKINGS</h2><p id="boardMsg"></p><div class="tablebox"><table id="boardTable"></table></div><button id="boardBack" class="cta small">BACK</button></section>
 
 <script>
 // Race Fight IO - every tunable number lives here.
@@ -151,6 +162,7 @@ RF.config = {
   TIRE_HIT: 0.55, // share of full health lost when you hit tires that hard
   PLACE_BONUS: [200, 160, 130, 105, 85, 70, 55, 40],
   WRECK_BONUS: 40,
+  SCORE: { place: [1000, 700, 500, 350, 250, 150, 100, 50], wreck: 100, coins: 0.1 }, // points at the end of a game
   ARENA: { R0: 900, R1: 270, SHRINK_DELAY: 15, SHRINK_TIME: 60, SUDDEN_DEATH: 85 },
   MAX_LEVEL: 10,
 };
@@ -487,6 +499,9 @@ RF.util = {
         for (const c of this.cars) if (!c.out) this.damage(c, 7 * dt, null, 'heat');
       }
     }
+    score(c) { const S = C.SCORE; return (S.place[c.place - 1] || 0) + c.wrecks * S.wreck + Math.round(c.earned * S.coins); }
+    // Everyone in finishing order. Cars still fighting have no place yet and come first.
+    results() { return [...this.cars].sort((a, b) => (a.place || 0) - (b.place || 0) || b.wrecks - a.wrecks).map((c) => ({ car: c, place: c.place, wrecks: c.wrecks, coins: c.earned, score: c.place ? this.score(c) : null })); }
     skipPit() { if (this.phase === 'pit') this.timer = Math.min(this.timer, 0.01); }
 
     _drive(c, dt, input) {
@@ -1156,7 +1171,7 @@ RF.util = {
 
   const ui = (RF.ui = {
     touch: matchMedia('(pointer: coarse)').matches,
-    show(name) { if (name) $('feed').textContent = ''; for (const s of ['menu', 'pit', 'paused', 'end']) $(s).classList.toggle('hidden', s !== name); },
+    show(name) { if (name) $('feed').textContent = ''; for (const s of ['menu', 'pit', 'paused', 'end', 'board']) $(s).classList.toggle('hidden', s !== name); },
     playing(on) { $('hud').classList.toggle('hidden', !on); $('pause').classList.toggle('hidden', !on); $('touch').classList.toggle('hidden', !on || !ui.touch); if (!on) { $('feed').textContent = ''; $('big').textContent = ''; } },
     big(t) { const b = $('big'); b.textContent = ''; const s = document.createElement('span'); s.textContent = t; b.append(s); clearTimeout(bigT); bigT = setTimeout(() => (b.textContent = ''), 950); },
     feed(t) { const d = document.createElement('div'); d.textContent = t; const f = $('feed'); f.append(d, document.createElement('br')); while (f.childElementCount > 6) f.firstChild.remove(); setTimeout(() => { d.nextSibling?.remove(); d.remove(); }, 3000); },
@@ -1196,14 +1211,27 @@ RF.util = {
       const p = game.player; $('pitMsg').textContent = `You came ${U.ordinal(p.raceRank)} and won ${p.bonus} bonus coins!`; $('pitList').textContent = '';
       game.order.forEach((c, i) => { const li = document.createElement('li'); if (c.isPlayer) li.className = 'me'; const sw = document.createElement('i'); sw.style.background = c.design.color; const em = document.createElement('em'); em.textContent = c.out ? 'OUT' : '+' + c.bonus; li.append(String(i + 1), sw, c.name, em); $('pitList').append(li); }); ui.show('pit');
     },
-    end(game, win) {
+    end(game, win, name) {
       const p = game.player; $('end').classList.toggle('win', win); $('endArt').textContent = win ? '🏆' : '💥'; $('endTitle').textContent = win ? 'YOU WIN!' : p.timeUp ? "TIME'S UP!" : "YOU'RE OUT!";
       $('endMsg').textContent = win ? 'Last car standing. You are the champion!' : game.winner ? `You finished ${U.ordinal(p.place)}. ${game.winner.name} wins!` : p.timeUp ? `You didn't finish ${RF.config.LAPS} laps in time, so you're out. Start a new game!` : `You're out in ${U.ordinal(p.place)} place. Start a new game!`;
-      $('endStats').textContent = ''; for (const [n, v] of [['Race', U.ordinal(p.raceRank || p.rank)], ['Coins', p.earned], ['Wrecks', p.wrecks]]) { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = v; d.append(b, n); $('endStats').append(d); }
+      ui.results(game, name);
       $('watch').classList.toggle('hidden', !!game.winner); ui.show('end');
     },
+    // rows: arrays of cell values; a cell may be { color, text }. Names are always set as plain text.
+    table(id, heads, rows) {
+      const t = $(id); t.textContent = ''; const line = (tag, cells, me) => { const tr = document.createElement('tr'); if (me) tr.className = 'me'; for (const v of cells) { const c = document.createElement(tag); if (v?.color) { const i = document.createElement('i'); i.style.background = v.color; c.append(i, v.text); } else c.textContent = v; tr.append(c); } t.append(tr); };
+      line('th', heads); for (const r of rows) line('td', r.cells, r.me);
+    },
+    results(game, name) {
+      const p = game.player, n = (v) => v.toLocaleString('en-US'); $('endScore').textContent = `${name ? name + "'s" : 'Your'} score: ${n(game.score(p))}`;
+      ui.table('endTable', ['', 'Name', 'Wrecks', 'Coins', 'Score'], game.results().map((r) => ({ me: r.car === p, cells: [r.place ? U.ordinal(r.place) : '...', { color: r.car.design.color, text: r.car === p ? name || 'YOU' : r.car.name }, r.wrecks, n(r.coins), r.place ? n(r.score) : 'still in'] })));
+    },
+    board(players, name) {
+      const list = Object.entries(players).sort((a, b) => b[1].total - a[1].total), n = (v) => v.toLocaleString('en-US'); $('boardMsg').textContent = list.length ? 'Everyone who played on this device' : 'Nobody yet. Type your name and play a game!';
+      ui.table('boardTable', list.length ? ['', 'Name', 'Games', 'Wins', 'Best', 'Total'] : [], list.map(([k, v], i) => ({ me: k === name, cells: [['🥇', '🥈', '🥉'][i] || i + 1, k, v.games, v.wins, n(v.best), n(v.total)] }))); ui.show('board');
+    },
     menu(save) {
-      const d = RF.cars[save.car]; $('carName').textContent = d.name; const cv = $('showcar'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 360); c.translate(330, 180); c.scale(5.2, 5.2); RF.view.drawCar(c, d, { weapons: 1, power: 0.8 });
+      const d = RF.cars[save.car]; $('carName').textContent = d.name; if (document.activeElement !== $('name')) $('name').value = save.name; const cv = $('showcar'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 360); c.translate(330, 180); c.scale(5.2, 5.2); RF.view.drawCar(c, d, { weapons: 1, power: 0.8 });
       [...$('diff').children].forEach((b) => { const on = b.dataset.k === save.difficulty; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       [...$('speed').children].forEach((b) => { const on = b.dataset.k === save.speed; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       [...$('steer').children].forEach((b) => { const on = b.dataset.k === save.steer; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); document.body.classList.toggle('touch', ui.touch);
@@ -1214,9 +1242,10 @@ RF.util = {
       for (const k in RF.difficulties) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = RF.difficulties[k].name; b.onclick = () => on.difficulty(k); $('diff').append(b); }
       [...$('speed').children].forEach((b) => (b.onclick = () => on.speed(b.dataset.k)));
       [...$('steer').children].forEach((b) => (b.onclick = () => on.steer(b.dataset.k)));
-      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('watch').onclick = () => ui.show(null);
+      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('ranks').onclick = $('endRanks').onclick = on.ranks; $('boardBack').onclick = on.ranksBack; $('name').addEventListener('input', () => on.name($('name').value)); $('watch').onclick = () => ui.show(null);
       document.querySelectorAll('.again').forEach((b) => (b.onclick = on.play)); document.querySelectorAll('.home').forEach((b) => (b.onclick = on.home));
       addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') { if (e.code === 'Enter') e.target.blur(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey) return; const game = on.inGame();
         if (game && /^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (e.repeat) return; keys[e.code] = true; if (/^Shift/.test(e.code)) boost(); if (DRIVE.test(e.code)) { twice(e.code); mouse.on = false; mouse.moved = 0; }
         const n = /^(?:Digit|Numpad)([1-5])$/.exec(e.code); if (n) on.buy(RF.UPGRADE_KEYS[n[1] - 1]);
@@ -1225,7 +1254,7 @@ RF.util = {
       });
       addEventListener('keyup', (e) => { keys[e.code] = false; }); addEventListener('blur', () => { ui.resetInput(); on.blur(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { ui.resetInput(); on.blur(); } });
       // Clicking a button must not leave Space "pressing" it while driving.
-      document.addEventListener('click', () => document.activeElement?.blur?.()); addEventListener('pointerdown', (e) => { RF.audio.unlock(); if (e.pointerType === 'touch' && !ui.touch) { ui.touch = true; document.body.classList.add('touch'); } }, true); addEventListener('keydown', () => RF.audio.unlock(), true); document.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') document.activeElement?.blur?.(); }); addEventListener('pointerdown', (e) => { RF.audio.unlock(); if (e.pointerType === 'touch' && !ui.touch) { ui.touch = true; document.body.classList.add('touch'); } }, true); addEventListener('keydown', () => RF.audio.unlock(), true); document.addEventListener('contextmenu', (e) => e.preventDefault());
       // Mouse / trackpad: the car heads for the pointer. Moving the mouse takes over from the keys.
       addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mouse.moved += Math.abs(e.movementX) + Math.abs(e.movementY); if (mouse.moved > 12) mouse.on = true; if (!e.target.closest?.('button')) { mouse.x = e.clientX; mouse.y = e.clientY; } });
       addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && on.inGame() && !e.target.closest('button,.screen')) { if (e.button === 2) return boost(); mouse.on = mouse.fire = true; mouse.x = e.clientX; mouse.y = e.clientY; e.preventDefault(); } }); addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') mouse.fire = false; });
@@ -1274,16 +1303,21 @@ RF.util = {
   const U = RF.util, KEY = 'race-fight-io.v1', q = new URLSearchParams(location.search);
   // Testing shortcut: index.html?race=10 makes the race 10 seconds long.
   if (+q.get('race') > 0) RF.config.RACE_TIME = +q.get('race');
-  const save = { car: 0, difficulty: 'easy', steer: 'thumb', speed: 'fast', muted: false, games: 0, wins: 0, best: 8, coins: 0 };
+  const save = { car: 0, difficulty: 'easy', steer: 'thumb', speed: 'fast', muted: false, games: 0, wins: 0, best: 8, coins: 0, name: '', players: {} };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
   if (!RF.cars[save.car]) save.car = 0; if (!RF.difficulties[save.difficulty]) save.difficulty = 'easy';
   if (!RF.speeds[save.speed]) save.speed = 'fast';
   if (document.body.classList.contains('notilt')) save.steer = 'thumb';
+  if (!save.players || typeof save.players !== 'object') save.players = {};
+  const who = () => String(save.name).trim().slice(0, 12);
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 
   const game = (RF.game = new RF.Game()); let mode = 'menu', paused = false, recorded = false, acc = 0, last = 0;
   const ui = RF.ui;
-  const record = (place) => { if (recorded) return; recorded = true; save.games++; if (place === 1) save.wins++; save.best = Math.min(save.best, place); save.coins += game.player.earned; store(); };
+  const record = (place) => { if (recorded) return; recorded = true; save.games++; if (place === 1) save.wins++; save.best = Math.min(save.best, place); save.coins += game.player.earned;
+    // Leaderboard: add this game to the player's running total.
+    const n = who() || 'Player', old = Object.hasOwn(save.players, n) ? save.players[n] : { games: 0, wins: 0, best: 0, total: 0 }, s = game.score(game.player);
+    save.players = { ...save.players, [n]: { games: old.games + 1, wins: old.wins + (place === 1 ? 1 : 0), best: Math.max(old.best, s), total: old.total + s } }; store(); };
 
   game.on((type, d) => {
     RF.view.onEvent(game, type, d); if (mode !== 'game') return; const S = RF.audio;
@@ -1301,8 +1335,9 @@ RF.util = {
     if (type === 'finish' && !d.isPlayer && d.finish === 1) ui.feed(`${d.name} finished first! Get to the line!`);
     if (type === 'sudden') { ui.big('SUDDEN DEATH!'); S.play('go'); }
     if (type === 'buy' && d.car.isPlayer) ui.bought(d.key, true); if (type === 'nobuy') ui.bought(d, false);
-    if (type === 'eliminated') { S.play('lose'); record(d.place); ui.end(game, false); }
-    if (type === 'winner') { if (d.isPlayer) { S.play('win'); record(1); ui.end(game, true); } else ui.end(game, false); }
+    if (type === 'eliminated') { S.play('lose'); record(d.place); ui.end(game, false, who()); }
+    if (type === 'winner') { if (d.isPlayer) { S.play('win'); record(1); ui.end(game, true, who()); } else if (document.getElementById('board').offsetParent) ui.results(game, who()); else ui.end(game, false, who()); }
+    if (type === 'wreck' && out && !d.car.isPlayer) ui.results(game, who());
   });
 
   // Tilt needs the player's OK on an iPad each time the page opens, and some places block it: fall back to thumbs.
@@ -1314,7 +1349,7 @@ RF.util = {
   const canPause = () => mode === 'game' && !game.player.out && game.phase !== 'over';
   const setPause = (p) => { if (p === paused || (p && !canPause())) return; paused = p; ui.resetInput(); ui.show(p ? 'paused' : null); if (!p) ui.level(); if (!p && game.phase === 'pit') ui.pit(game); };
   ui.init({
-    play, home, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => setPause(!paused), blur: () => setPause(true), skip: () => game.skipPit(),
+    play, home, name: (v) => { save.name = v; store(); }, ranks: () => ui.board(save.players, who() || 'Player'), ranksBack: () => { if (mode === 'menu') { ui.menu(save); ui.show('menu'); } else ui.end(game, game.winner === game.player, who()); }, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => setPause(!paused), blur: () => setPause(true), skip: () => game.skipPit(),
     enter: () => { if (mode === 'menu') play(); else if (paused) setPause(false); else if (game.phase === 'pit') game.skipPit(); else if (game.player.out || game.phase === 'over') play(); },
     car: (n) => { save.car = (save.car + n + RF.cars.length) % RF.cars.length; store(); ui.menu(save); }, difficulty: (k) => { save.difficulty = k; store(); ui.menu(save); },
     mute: () => { save.muted = !save.muted; store(); RF.audio.setMuted(save.muted); ui.muteIcon(save.muted); },
