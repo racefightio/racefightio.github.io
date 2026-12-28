@@ -64,6 +64,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 #showcar{display:block;width:320px;height:180px}
 .tab,.tabonly{display:none!important}.touch .tab{display:inline!important}.touch .tabonly{display:flex!important}.touch .pc{display:none}#tiltNote{font-size:14px;color:var(--sun)}#tiltNote:empty{display:none!important}
 .tilting #stick{display:none}.tilting #fireZone{width:100%}
+@media(max-height:760px) and (min-width:761px){#menu .tag,#menu .stats{display:none}#menu{gap:6px}}
 @media(max-height:900px){#showcar{width:196px;height:110px}#menu{gap:8px;padding:10px 16px}.logo{font-size:clamp(44px,min(11.5vw,12.5vh),124px)}#menu .cta{font-size:28px;padding:7px 52px 9px}.diff button,#name,.pill{padding-top:6px;padding-bottom:6px}}
 @media(max-width:430px){#showcar{width:230px;height:129px}}
 .picks{display:flex;gap:8px 12px;flex-wrap:wrap;justify-content:center}
@@ -93,6 +94,7 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
 #end.win td{background:#fff3c4}tr.me td,#end.win tr.me td{background:#2fc4ff}td i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
 #name{font:inherit;font-size:16px;width:190px;padding:9px 14px;border:4px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text;touch-action:manipulation}#name:focus{outline:4px solid var(--sky)}
+#nick{font-size:14px}#nick b{color:var(--sun)}#dice{background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;font-size:13px;margin-left:4px}
 .pill{background:var(--ink);color:#fff;border-radius:16px;padding:9px 16px;font-size:15px}
 @media(max-width:760px),(max-height:520px){
   .up{width:68px;padding:28px 2px 5px;text-align:center}.up .ic{left:0;right:0;top:4px;font-size:18px;text-align:center}.up .nm{font-size:10px}.up .lv{font-size:10px}.up .pr{font-size:14px}.up kbd{display:none}#shop{gap:5px}
@@ -100,12 +102,12 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
 }
 @media(pointer:coarse) and (min-width:761px) and (min-height:521px){#fire{width:140px;height:140px;font-size:26px;bottom:120px;right:44px}#stick i{left:130px;bottom:170px}.up{width:148px;padding:14px 8px 14px 50px}.up kbd{display:none}.up{width:132px;padding-left:44px}#corner button{width:58px;height:58px}.touch #boost{width:104px;height:104px;right:62px;bottom:276px}}
 @media(max-height:520px){.how,.tag{display:none}.screen{gap:7px}#showcar{width:160px;height:90px}.cta{font-size:24px;padding:6px 44px 8px}.stats{display:none}.panel{top:42%;max-height:80vh;padding:12px 18px}#end,#board{top:50%;max-height:96vh;width:min(94vw,560px)}#end h2,#board h2{font-size:22px}td{padding:2px 6px}table{font-size:12px}#endArt{display:none}#fire{bottom:24px;width:92px;height:92px}#stick i{bottom:86px}.touch #boost{width:68px;height:68px;right:34px;bottom:126px}#boost b{font-size:20px}#boost span{font-size:10px}}
-@media(max-width:430px){.diff button{padding:9px 12px;font-size:14px}.garage{gap:6px}.garage button{width:44px;height:44px}.show{padding:4px 10px 8px}}
+@media(max-width:430px){#board table{font-size:12px}#board td,#board th{padding-left:3px;padding-right:4px}#board{padding:16px 12px}.diff button{padding:9px 12px;font-size:14px}.garage{gap:6px}.garage button{width:44px;height:44px}.show{padding:4px 10px 8px}}
 @media(max-width:760px) and (orientation:portrait){#stick i{bottom:190px}#fire{bottom:130px}.touch #boost{bottom:254px;right:34px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#big span{animation:none}}
 </style>
 </head>
-<body>
+<body data-online-key="AIzaSyAuCj7gpA9BYRkvv-V3cnWxu8HoIzYmzfg" data-online-db="https://racefightio-default-rtdb.firebaseio.com">
 <canvas id="game" aria-label="Race Fight IO game"></canvas>
 
 <div id="hud" class="hidden">
@@ -125,6 +127,7 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
   <p class="tag">Grab coins. Power up. Be the last car standing!</p>
   <div class="garage"><button id="prev" aria-label="Previous car">◀</button><div class="show"><canvas id="showcar" width="640" height="360"></canvas><b id="carName"></b></div><button id="next" aria-label="Next car">▶</button></div>
   <div class="picks"><input id="name" maxlength="12" placeholder="Your first name" aria-label="Your first name" autocomplete="off" autocapitalize="words" spellcheck="false"><button id="ranks" class="pill">🏆 Rankings</button></div>
+  <p id="nick" class="hidden">Online, everyone sees you as <b id="nickName"></b> <button id="dice" aria-label="Pick another nickname">🎲 Change</button></p>
   <div class="picks"><div id="diff" class="diff" role="group" aria-label="Difficulty"></div><div id="speed" class="diff" role="group" aria-label="Speed"><button data-k="slow">🐢 Slow</button><button data-k="fast">🐇 Fast</button><button data-k="super">🚀 Super Fast</button></div></div>
   <div id="steer" class="diff tabonly" role="group" aria-label="Steering"><button data-k="thumb">👍 Thumb</button><button data-k="tilt">🔄 Turn the iPad</button></div>
   <p id="tiltNote" class="tabonly" aria-live="polite"></p>
@@ -1222,13 +1225,15 @@ RF.util = {
       const t = $(id); t.textContent = ''; const line = (tag, cells, me) => { const tr = document.createElement('tr'); if (me) tr.className = 'me'; for (const v of cells) { const c = document.createElement(tag); if (v?.color) { const i = document.createElement('i'); i.style.background = v.color; c.append(i, v.text); } else c.textContent = v; tr.append(c); } t.append(tr); };
       line('th', heads); for (const r of rows) line('td', r.cells, r.me);
     },
+    nick(t) { $('nick').classList.toggle('hidden', !t); $('nickName').textContent = t || ''; },
     results(game, name) {
       const p = game.player, n = (v) => v.toLocaleString('en-US'); $('endScore').textContent = `${name ? name + "'s" : 'Your'} score: ${n(game.score(p))}`;
       ui.table('endTable', ['', 'Name', 'Wrecks', 'Coins', 'Score'], game.results().map((r) => ({ me: r.car === p, cells: [r.place ? U.ordinal(r.place) : '...', { color: r.car.design.color, text: r.car === p ? name || 'YOU' : r.car.name }, r.wrecks, n(r.coins), r.place ? n(r.score) : 'still in'] })));
     },
-    board(players, name) {
-      const list = Object.entries(players).sort((a, b) => b[1].total - a[1].total), n = (v) => v.toLocaleString('en-US'); $('boardMsg').textContent = list.length ? 'Everyone who played on this device' : 'Nobody yet. Type your name and play a game!';
-      ui.table('boardTable', list.length ? ['', 'Name', 'Games', 'Wins', 'Best', 'Total'] : [], list.map(([k, v], i) => ({ me: k === name, cells: [['🥇', '🥈', '🥉'][i] || i + 1, k, v.games, v.wins, n(v.best), n(v.total)] }))); ui.show('board');
+    // list: [{ name, games, wins, best, total, mine }] best first; mine = this device's own player
+    board(list, name, msg) {
+      const n = (v) => v.toLocaleString('en-US'); $('boardMsg').textContent = msg || (list.length ? 'Everyone who played on this device' : 'Nobody yet. Type your name and play a game!');
+      ui.table('boardTable', list.length ? ['', 'Name', 'Games', 'Wins', 'Best', 'Total'] : [], list.map((v, i) => ({ me: v.mine === name, cells: [['🥇', '🥈', '🥉'][i] || i + 1, v.name, v.games, v.wins, n(v.best), n(v.total)] }))); ui.show('board');
     },
     menu(save) {
       const d = RF.cars[save.car]; $('carName').textContent = d.name; if (document.activeElement !== $('name')) $('name').value = save.name; const cv = $('showcar'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 360); c.translate(330, 180); c.scale(5.2, 5.2); RF.view.drawCar(c, d, { weapons: 1, power: 0.8 });
@@ -1242,7 +1247,7 @@ RF.util = {
       for (const k in RF.difficulties) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = RF.difficulties[k].name; b.onclick = () => on.difficulty(k); $('diff').append(b); }
       [...$('speed').children].forEach((b) => (b.onclick = () => on.speed(b.dataset.k)));
       [...$('steer').children].forEach((b) => (b.onclick = () => on.steer(b.dataset.k)));
-      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('ranks').onclick = $('endRanks').onclick = on.ranks; $('boardBack').onclick = on.ranksBack; $('name').addEventListener('input', () => on.name($('name').value)); $('watch').onclick = () => ui.show(null);
+      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('ranks').onclick = $('endRanks').onclick = on.ranks; $('boardBack').onclick = on.ranksBack; $('name').addEventListener('input', () => on.name($('name').value)); $('name').addEventListener('change', on.nameDone); $('dice').onclick = on.dice; $('watch').onclick = () => ui.show(null);
       document.querySelectorAll('.again').forEach((b) => (b.onclick = on.play)); document.querySelectorAll('.home').forEach((b) => (b.onclick = on.home));
       addEventListener('keydown', (e) => {
         if (e.target.tagName === 'INPUT') { if (e.code === 'Enter') e.target.blur(); return; }
@@ -1298,6 +1303,50 @@ RF.util = {
 })();
 </script>
 <script>
+// The shared rankings (Firebase Realtime Database, plain web requests). Only the website build switches it on.
+// Privacy: what a player types NEVER leaves the device. Online, each player is a made-up nickname stored as three
+// numbers (word, word, number), plus games, wins, best and total. The database rules refuse anything else.
+(() => {
+  const A = 'Turbo,Mighty,Cosmic,Speedy,Golden,Electric,Sneaky,Lucky,Thunder,Blazing,Frozen,Neon,Super,Mega,Jolly,Brave,Rocket,Shiny,Royal,Wild,Laser,Magic,Ninja,Sunny,Stormy,Dizzy,Crazy,Bouncy,Zippy,Flying,Hidden,Silver,Fearless,Jumbo,Clever,Happy,Atomic,Lightning,Funky,Epic'.split(',');
+  const B = 'Tiger,Falcon,Panda,Dragon,Shark,Wolf,Cheetah,Eagle,Otter,Penguin,Rhino,Gecko,Koala,Lion,Moose,Panther,Dolphin,Fox,Badger,Bear,Yeti,Robot,Comet,Pickle,Waffle,Taco,Cactus,Wizard,Pirate,Knight,Unicorn,Phoenix,Raptor,Turtle,Hamster,Llama,Octopus,Puffin,Raccoon,Hawk'.split(',');
+  const KEY = 'race-fight-io.online', cfg = () => ({ key: document.body.dataset.onlineKey, db: document.body.dataset.onlineDb }), roll = (n) => (Math.random() * n) | 0;
+  let me = null, token = '', until = 0, busy = null, again = false; try { me = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  const ask = async (url, method, body, form) => { const r = await fetch(url, { method, body, headers: body ? { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' } : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined }); if (!r.ok) throw Object.assign(Error('online ' + r.status), { status: r.status }); return r.json(); };
+
+  // An invisible, anonymous pass: it lets a device change only its own scores. No account, no login, no personal details.
+  async function pass() {
+    if (token && Date.now() < until) return token; const { key } = cfg(); let r;
+    if (me?.refresh) { try { r = await ask('https://securetoken.googleapis.com/v1/token?key=' + key, 'POST', 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(me.refresh), true); r = { idToken: r.id_token, refreshToken: r.refresh_token, localId: r.user_id, expiresIn: r.expires_in }; } catch (e) { if (e.status !== 400) throw e; r = null; } }
+    r ||= await ask('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + key, 'POST', '{"returnSecureToken":true}');
+    const fresh = me?.uid !== r.localId; me = { uid: r.localId, refresh: r.refreshToken, sent: fresh ? {} : me.sent || {} }; keep(); token = r.idToken; until = Date.now() + (r.expiresIn - 120) * 1000; return token;
+  }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
+  const pack = (p) => { const games = Math.min(1e5, p.games); return { a: p.a, b: p.b, n: p.n, games, wins: Math.min(p.wins, games), best: Math.min(5000, p.best), total: Math.min(games * 5000, p.total) }; };
+
+  const O = (RF.online = {
+    get on() { return !!cfg().key && !!cfg().db; },
+    nick: (p) => `${A[p.a] || 'Mystery'} ${B[p.b] || 'Racer'} ${p.n}`,
+    reroll(p) { p.a = roll(40); p.b = roll(40); p.n = 1 + roll(99); },
+    // Gives a player a nickname, and a numbered place online once they have really played (10 per device).
+    setup(p, players) { if (p.a == null) O.reroll(p); if (p.slot == null && p.games > 0) { const used = new Set(Object.values(players).map((x) => x.slot)); for (let i = 0; i < 10; i++) if (!used.has(i)) { p.slot = i; break; } } },
+    // Sends every score that changed. Safe to call any time; if offline, it just tries again next time.
+    sync(players) {
+      if (!O.on) return Promise.resolve(false); if (busy) { again = true; return busy; }
+      const todo = () => Object.values(players()).filter((p) => p.slot != null && p.games > 0).map((p) => [p.slot, pack(p)]);
+      busy = (async () => { do { again = false; if (!todo().length) break; const t = await pass(); for (const [slot, row] of todo()) { const s = JSON.stringify(row); if (me.sent[slot] === s) continue; await ask(`${cfg().db}/players/${me.uid}_${slot}.json?auth=${t}`, 'PUT', s); me.sent[slot] = s; keep(); } } while (again); return true; })().catch(() => false).finally(() => { busy = null; });
+      return busy;
+    },
+    // Everyone who has played (best 500 by total). Device names are added here only for this device's own players.
+    async everyone(players) {
+      const got = (await ask(`${cfg().db}/players.json?orderBy=%22total%22&limitToLast=500`, 'GET')) || {}, rows = new Map(), ok = (v) => Number.isFinite(v);
+      for (const [id, p] of Object.entries(got)) if (p && [p.a, p.b, p.n, p.games, p.wins, p.best, p.total].every(ok)) rows.set(id, { ...p, name: O.nick(p) });
+      for (const [name, p] of Object.entries(players)) if (p.games > 0) rows.set(me && p.slot != null ? `${me.uid}_${p.slot}` : 'here ' + name, { ...p, name: `${O.nick(p)} (${name})`, mine: name });
+      return [...rows.values()].sort((x, y) => y.total - x.total);
+    },
+  });
+})();
+</script>
+<script>
 // Glue: saved progress, game loop, and what happens when the game changes phase.
 (() => {
   const U = RF.util, KEY = 'race-fight-io.v1', q = new URLSearchParams(location.search);
@@ -1314,10 +1363,19 @@ RF.util = {
 
   const game = (RF.game = new RF.Game()); let mode = 'menu', paused = false, recorded = false, acc = 0, last = 0;
   const ui = RF.ui;
+  const shown = (id) => !document.getElementById(id).classList.contains('hidden');
   const record = (place) => { if (recorded) return; recorded = true; save.games++; if (place === 1) save.wins++; save.best = Math.min(save.best, place); save.coins += game.player.earned;
     // Leaderboard: add this game to the player's running total.
     const n = who() || 'Player', old = Object.hasOwn(save.players, n) ? save.players[n] : { games: 0, wins: 0, best: 0, total: 0 }, s = game.score(game.player);
-    save.players = { ...save.players, [n]: { games: old.games + 1, wins: old.wins + (place === 1 ? 1 : 0), best: Math.max(old.best, s), total: old.total + s } }; store(); };
+    save.players = { ...save.players, [n]: { ...old, games: old.games + 1, wins: old.wins + (place === 1 ? 1 : 0), best: Math.max(old.best, s), total: old.total + s } }; RF.online.setup(save.players[n], save.players); store(); RF.online.sync(() => save.players); };
+  // The current player's entry, with a nickname ready. Entries that were typed but never played are dropped.
+  const mine = () => { const n = who() || 'Player'; for (const k in save.players) if (k !== n && !save.players[k].games) delete save.players[k]; if (!Object.hasOwn(save.players, n)) save.players = { ...save.players, [n]: { games: 0, wins: 0, best: 0, total: 0 } }; RF.online.setup(save.players[n], save.players); store(); return save.players[n]; };
+  const showNick = () => ui.nick(RF.online.on ? RF.online.nick(mine()) : '');
+  const board = async () => {
+    const me = who() || 'Player', here = Object.entries(save.players).filter(([, p]) => p.games > 0).map(([k, p]) => ({ ...p, name: k, mine: k })).sort((a, b) => b.total - a.total); if (!RF.online.on) return ui.board(here, me);
+    const open = () => shown('board'); ui.board(here, me, 'Getting everyone...'); let all; try { await RF.online.sync(() => save.players); all = await RF.online.everyone(save.players); } catch {}
+    if (!open()) return; all ? ui.board(all, me, all.length >= 500 ? 'The top 500 players' : `Everyone who has played: ${all.length}`) : ui.board(here, me, "Can't reach the shared list right now. This device only:");
+  };
 
   game.on((type, d) => {
     RF.view.onEvent(game, type, d); if (mode !== 'game') return; const S = RF.audio;
@@ -1331,12 +1389,12 @@ RF.util = {
       if (d === 'battle') { ui.level(); ui.big('FIGHT!'); S.play('go'); }
     }
     if (type === 'second' && !out) { if (d > 0 && (game.phase === 'countdown' || game.phase === 'battleCountdown')) { ui.big(String(d)); S.play('beep'); } if (game.phase === 'race') { if (d <= 5 && d > 0) { ui.big(String(d)); S.play('beep'); } else if (d <= 10) S.play('tick'); if (d === 30) ui.feed('30 seconds left! Finish your laps or you are out!'); } }
-    if (type === 'wreck' && !(out && !d.car.isPlayer && document.getElementById('end').offsetParent)) ui.feed(d.car.timeUp ? `${d.car.name} ran out of time!` : d.by ? `${d.by.name} wrecked ${d.car.name}!` : `${d.car.name} crashed! ${d.car.isPlayer ? '' : 'Out!'}`);
+    if (type === 'wreck' && !(out && !d.car.isPlayer && shown('end'))) ui.feed(d.car.timeUp ? `${d.car.name} ran out of time!` : d.by ? `${d.by.name} wrecked ${d.car.name}!` : `${d.car.name} crashed! ${d.car.isPlayer ? '' : 'Out!'}`);
     if (type === 'finish' && !d.isPlayer && d.finish === 1) ui.feed(`${d.name} finished first! Get to the line!`);
     if (type === 'sudden') { ui.big('SUDDEN DEATH!'); S.play('go'); }
     if (type === 'buy' && d.car.isPlayer) ui.bought(d.key, true); if (type === 'nobuy') ui.bought(d, false);
     if (type === 'eliminated') { S.play('lose'); record(d.place); ui.end(game, false, who()); }
-    if (type === 'winner') { if (d.isPlayer) { S.play('win'); record(1); ui.end(game, true, who()); } else if (document.getElementById('board').offsetParent) ui.results(game, who()); else ui.end(game, false, who()); }
+    if (type === 'winner') { if (d.isPlayer) { S.play('win'); record(1); ui.end(game, true, who()); } else if (shown('board')) ui.results(game, who()); else ui.end(game, false, who()); }
     if (type === 'wreck' && out && !d.car.isPlayer) ui.results(game, who());
   });
 
@@ -1349,12 +1407,14 @@ RF.util = {
   const canPause = () => mode === 'game' && !game.player.out && game.phase !== 'over';
   const setPause = (p) => { if (p === paused || (p && !canPause())) return; paused = p; ui.resetInput(); ui.show(p ? 'paused' : null); if (!p) ui.level(); if (!p && game.phase === 'pit') ui.pit(game); };
   ui.init({
-    play, home, name: (v) => { save.name = v; store(); }, ranks: () => ui.board(save.players, who() || 'Player'), ranksBack: () => { if (mode === 'menu') { ui.menu(save); ui.show('menu'); } else ui.end(game, game.winner === game.player, who()); }, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => setPause(!paused), blur: () => setPause(true), skip: () => game.skipPit(),
+    play, home, name: (v) => { save.name = v; store(); }, nameDone: showNick, dice: () => { RF.online.reroll(mine()); store(); showNick(); RF.online.sync(() => save.players); }, ranks: board, ranksBack: () => { if (mode === 'menu') { ui.menu(save); ui.show('menu'); } else ui.end(game, game.winner === game.player, who()); }, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => setPause(!paused), blur: () => setPause(true), skip: () => game.skipPit(),
     enter: () => { if (mode === 'menu') play(); else if (paused) setPause(false); else if (game.phase === 'pit') game.skipPit(); else if (game.player.out || game.phase === 'over') play(); },
     car: (n) => { save.car = (save.car + n + RF.cars.length) % RF.cars.length; store(); ui.menu(save); }, difficulty: (k) => { save.difficulty = k; store(); ui.menu(save); },
     mute: () => { save.muted = !save.muted; store(); RF.audio.setMuted(save.muted); ui.muteIcon(save.muted); },
   });
   RF.audio.setMuted(save.muted); ui.muteIcon(save.muted); home();
+  // Scores saved on this device before the shared list existed get a nickname and join it now.
+  if (RF.online.on) { for (const k in save.players) RF.online.setup(save.players[k], save.players); showNick(); RF.online.sync(() => save.players); }
 
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; const D = RF.config.STEP;
