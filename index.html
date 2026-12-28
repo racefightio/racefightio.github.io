@@ -1247,8 +1247,9 @@ RF.util = {
 // GoatCounter tag (only the website build does). No names, no cookies, nothing typed by the player.
 (() => {
   const once = new Set(), log = (RF.statsLog = []), waiting = [];
-  const send = (e) => { const gc = window.goatcounter; if (gc?.count) gc.count({ path: e.name, title: e.title, event: true }); else if (document.querySelector('script[data-goatcounter]') && waiting.length < 50) waiting.push(e); };
-  setInterval(() => { if (window.goatcounter?.count) while (waiting.length) send(waiting.shift()); }, 2000);
+  // One at a time, 2 a second: GoatCounter refuses bursts, and a refused count is lost.
+  const send = (e) => { if ((window.goatcounter?.count || document.querySelector('script[data-goatcounter]')) && waiting.length < 50) waiting.push(e); };
+  setInterval(() => { if (!waiting.length || !window.goatcounter?.count) return; const e = waiting.shift(); window.goatcounter.count({ path: e.name, title: e.title, event: true }); }, 500);
   // each: count every time; otherwise once per visit
   RF.count = (name, title, each) => { if (!each && once.has(name)) return; once.add(name); log.push(name); send({ name, title }); };
   const C = RF.count; let games = 0, secs = 0;
