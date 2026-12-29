@@ -68,7 +68,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 @media(max-height:760px) and (min-width:761px){#menu .tag,#menu .stats{display:none}#menu{gap:6px}}
 @media(max-height:900px){#showcar{width:196px;height:110px}#menu{gap:8px;padding:10px 16px}.logo{font-size:clamp(44px,min(11.5vw,12.5vh),124px)}#menu .cta{font-size:28px;padding:7px 52px 9px}.diff button,#name,.pill{padding-top:6px;padding-bottom:6px}}
 @media(max-width:430px){#showcar{width:230px;height:129px}}
-.picks{display:flex;gap:8px 12px;flex-wrap:wrap;justify-content:center}
+.picks{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;justify-content:center}
 .diff{display:flex;gap:6px;background:var(--ink);padding:5px;border-radius:16px}
 .diff button{background:none;color:#cfc6f5;padding:9px 18px;border-radius:12px;font-size:15px}.diff .on{background:var(--sky);color:var(--ink)}
 .cta{background:var(--sun);color:var(--ink);font-size:36px;padding:10px 60px 13px;border-radius:22px;border:5px solid var(--ink);box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s}
@@ -95,7 +95,10 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
 #end.win td{background:#fff3c4}tr.me td,#end.win tr.me td{background:#2fc4ff}td i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
 #name{font:inherit;font-size:16px;width:190px;padding:9px 14px;border:4px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text;touch-action:manipulation}#name:focus{outline:4px solid var(--sky)}
-#nick{font-size:14px}#nick b{color:var(--sun)}#dice{background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;font-size:13px;margin-left:4px}
+#who{font-size:15px;background:rgba(36,26,69,.8);border-radius:12px;padding:4px 14px}#who b{color:#7dffa8}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-bottom:7px}#together{background:#4ed37a}#together:hover{background:#74e398}#menu .go .cta{padding-left:34px;padding-right:34px}
+#roomList{list-style:none;padding:0;width:100%;display:grid;gap:5px;font-size:17px;overflow:auto;min-height:60px}#roomList li{display:flex;gap:10px;align-items:center;background:#efe7d6;border-radius:11px;padding:8px 12px}#roomList li.in{background:#a9efc0}#roomList li i{width:18px;height:18px;border-radius:6px;border:2px solid var(--ink)}#roomList em{margin-left:auto;font-style:normal;font-size:13px}#roomGo:disabled{opacity:.45;box-shadow:none}
+.live #paused .again,.live #pitGo{display:none}
 .pill{background:var(--ink);color:#fff;border-radius:16px;padding:9px 16px;font-size:15px}
 @media(max-width:760px),(max-height:520px){
   .up{width:68px;padding:28px 2px 5px;text-align:center}.up .ic{left:0;right:0;top:4px;font-size:18px;text-align:center}.up .nm{font-size:10px}.up .lv{font-size:10px}.up .pr{font-size:14px}.up kbd{display:none}#shop{gap:5px}
@@ -106,6 +109,9 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
 @media(max-width:430px){#board table{font-size:12px}#board td,#board th{padding-left:3px;padding-right:4px}#board{padding:16px 12px}.diff button{padding:9px 12px;font-size:14px}.garage{gap:6px}.garage button{width:44px;height:44px}.show{padding:4px 10px 8px}}
 @media(max-width:760px) and (orientation:portrait){#stick i{bottom:190px}#fire{bottom:130px}.touch #boost{bottom:254px;right:34px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}#big span{animation:none}}
+.picks label{color:var(--sun);font-size:16px}.needname #name{background:var(--sun);animation:hey 1s ease-in-out infinite alternate}@keyframes hey{to{box-shadow:0 0 0 7px rgba(255,210,63,.45)}}@media(prefers-reduced-motion:reduce){.needname #name{animation:none}}@media(max-width:480px){.picks label{font-size:14px}#name{width:130px;padding-left:6px;padding-right:6px}.pill{padding-left:10px;padding-right:10px}}
+@media(max-width:480px){#menu .go .cta{font-size:20px;padding:8px 16px 10px}}
+#roomList{touch-action:pan-y;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}#who.call{background:#4ed37a;color:var(--ink)}#who.call b{color:var(--ink)}@media(max-height:520px){#room{top:50%;max-height:96vh;width:min(94vw,620px);gap:6px}#roomList{font-size:15px}#roomList li{padding:4px 10px}#room h2{font-size:22px}}
 </style>
 </head>
 <body data-online-key="AIzaSyAuCj7gpA9BYRkvv-V3cnWxu8HoIzYmzfg" data-online-db="https://racefightio-default-rtdb.firebaseio.com">
@@ -127,20 +133,21 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}td:first-child{border-radi
   <p class="by">Created by Millie &amp; Yehuda</p>
   <p class="tag">Grab coins. Power up. Be the last car standing!</p>
   <div class="garage"><button id="prev" aria-label="Previous car">◀</button><div class="show"><canvas id="showcar" width="640" height="360"></canvas><b id="carName"></b></div><button id="next" aria-label="Next car">▶</button></div>
-  <div class="picks"><input id="name" maxlength="12" placeholder="Your first name" aria-label="Your first name" autocomplete="off" autocapitalize="words" spellcheck="false"><button id="ranks" class="pill">🏆 Rankings</button></div>
-  <p id="nick" class="hidden">Online, everyone sees you as <b id="nickName"></b> <button id="dice" aria-label="Pick another nickname">🎲 Change</button></p>
+  <div class="picks"><label for="name">First name:</label><input id="name" maxlength="12" placeholder="Type it here!" aria-label="Your first name" autocomplete="off" autocapitalize="words" spellcheck="false"><button id="ranks" class="pill">🏆 Rankings</button></div>
+  <p id="who" class="hidden" aria-live="polite"></p>
   <div class="picks"><div id="diff" class="diff" role="group" aria-label="Difficulty"></div><div id="speed" class="diff" role="group" aria-label="Speed"><button data-k="slow">🐢 Slow</button><button data-k="fast">🐇 Fast</button><button data-k="super">🚀 Super Fast</button></div></div>
   <div id="steer" class="diff tabonly" role="group" aria-label="Steering"><button data-k="thumb">👍 Thumb</button><button data-k="tilt">🔄 Turn the iPad</button></div>
   <p id="tiltNote" class="tabonly" aria-live="polite"></p>
-  <button id="play" class="cta">PLAY</button>
+  <div class="go"><button id="play" class="cta">PLAY</button><button id="together" class="cta hidden">👥 TOGETHER</button></div>
   <div class="how"><span class="pc"><b>Mouse:</b> point where you want to go, hold the button to fire, right-click to boost</span><span class="pc"><b>Keys:</b> arrows to drive, <kbd>Space</kbd> to fire, <kbd>Shift</kbd> or double-tap an arrow to boost, <kbd>1</kbd>–<kbd>5</kbd> to upgrade</span><span class="tab"><b>Left thumb</b> steers · <b>Right thumb</b> fires · <b>Double-tap left</b> or tap 🔥 to boost</span></div>
   <p id="stats" class="stats"></p>
   <p class="credit">Copyright © 2026 Millie &amp; Yehuda</p>
 </section>
 
 <section id="pit" class="screen panel hidden"><h2>RACE OVER!</h2><p id="pitMsg"></p><ol id="pitList"></ol><p class="hint">Spend your coins below. The arena is next!</p><button id="pitGo" class="cta small">TO THE ARENA!</button></section>
-<section id="paused" class="screen panel hidden"><h2>PAUSED</h2><button id="resume" class="cta small">KEEP PLAYING</button><button class="ghost again">Restart</button><button class="ghost home">Main menu</button></section>
+<section id="paused" class="screen panel hidden"><h2 id="pausedTitle">PAUSED</h2><button id="resume" class="cta small">KEEP PLAYING</button><button class="ghost again">Restart</button><button class="ghost home">Main menu</button></section>
 <section id="end" class="screen panel hidden"><div id="endArt"></div><h2 id="endTitle"></h2><p id="endMsg"></p><p id="endScore"></p><div class="tablebox"><table id="endTable"></table></div><button class="cta small again">NEW GAME</button><div class="row"><button id="watch" class="ghost">Watch who wins</button><button id="endRanks" class="ghost">🏆 Rankings</button><button class="ghost home">Main menu</button></div></section>
+<section id="room" class="screen panel hidden"><h2>PLAY TOGETHER</h2><p id="roomMsg" aria-live="polite"></p><ul id="roomList"></ul><button id="roomGo" class="cta small">START THE RACE!</button><p id="roomSet" class="hint"></p><button id="roomBack" class="ghost">Main menu</button></section>
 <section id="board" class="screen panel hidden"><h2>🏆 RANKINGS</h2><p id="boardMsg"></p><div class="tablebox"><table id="boardTable"></table></div><button id="boardBack" class="cta small">BACK</button></section>
 
 <script>
@@ -150,6 +157,7 @@ RF.config = {
   STEP: 1 / 60,
   RACE_TIME: 120, // time limit: anyone who hasn't finished the laps by then is out
   LAPS: 2,
+  HURRY: 40, // playing together: seconds left for everyone else once the first kid finishes
   BOOST_WAIT: 3, // seconds you must wait after a boost ends; upgrades never shorten this
   START_COUNTDOWN: 3,
   PIT_TIME: 10,
@@ -205,16 +213,16 @@ RF.difficulties = {
   hard:   { name: 'Hard',   aiSpeed: 1.02, speed: 1.08, assist: 0.7, spikes: 1, dmgToPlayer: 1.0,  aiCoins: 1.0,  aiAim: 0.95 },
 };
 
-// style = body shape drawn in render.js; mood = what the AI likes to buy.
+// name = the car; bot = the robot driving it when the computer plays (Jewish foods and things, never a name someone in the family could have: Ari, 12/28). style = body shape drawn in render.js; mood = what the AI likes to buy.
 RF.cars = [
-  { name: 'Blaze',   style: 'racer',  color: '#ff4b3e', accent: '#ffd23f', mood: { income: 2, health: 2, car: 3, weapons: 3 } },
-  { name: 'Bolt',    style: 'wedge',  color: '#ffc61a', accent: '#2b2d6e', mood: { income: 1, health: 1, car: 5, weapons: 2 } },
-  { name: 'Frosty',  style: 'rocket', color: '#2fc4ff', accent: '#ffffff', mood: { income: 3, health: 2, car: 3, weapons: 2 } },
-  { name: 'Gator',   style: 'truck',  color: '#4ed34a', accent: '#1c5b2c', mood: { income: 1, health: 5, car: 1, weapons: 3 } },
-  { name: 'Bubbles', style: 'bug',    color: '#ff7ac8', accent: '#ffffff', mood: { income: 4, health: 3, car: 2, weapons: 1 } },
-  { name: 'Viper',   style: 'muscle', color: '#9a5cff', accent: '#c6ff3d', mood: { income: 1, health: 1, car: 3, weapons: 5 } },
-  { name: 'Tango',   style: 'buggy',  color: '#ff8a1f', accent: '#3a2a5c', mood: { income: 2, health: 2, car: 2, weapons: 3 } },
-  { name: 'Phantom', style: 'jet',    color: '#e9ecff', accent: '#ff2e63', mood: { income: 2, health: 2, car: 3, weapons: 4 } },
+  { name: 'Blaze', bot: '🤖 Kugel-Bot',   style: 'racer',  color: '#ff4b3e', accent: '#ffd23f', mood: { income: 2, health: 2, car: 3, weapons: 3 } },
+  { name: 'Bolt', bot: '🤖 Latke 3000',    style: 'wedge',  color: '#ffc61a', accent: '#2b2d6e', mood: { income: 1, health: 1, car: 5, weapons: 2 } },
+  { name: 'Frosty', bot: '🤖 Robo-Dreidel',  style: 'rocket', color: '#2fc4ff', accent: '#ffffff', mood: { income: 3, health: 2, car: 3, weapons: 2 } },
+  { name: 'Gator', bot: '🤖 Matzah-Tron',   style: 'truck',  color: '#4ed34a', accent: '#1c5b2c', mood: { income: 1, health: 5, car: 1, weapons: 3 } },
+  { name: 'Bubbles', bot: '🤖 Babka-Bot', style: 'bug',    color: '#ff7ac8', accent: '#ffffff', mood: { income: 4, health: 3, car: 2, weapons: 1 } },
+  { name: 'Viper', bot: '🤖 Robo-Bagel',   style: 'muscle', color: '#9a5cff', accent: '#c6ff3d', mood: { income: 1, health: 1, car: 3, weapons: 5 } },
+  { name: 'Tango', bot: '🤖 Cholent-Tron',   style: 'buggy',  color: '#ff8a1f', accent: '#3a2a5c', mood: { income: 2, health: 2, car: 2, weapons: 3 } },
+  { name: 'Phantom', bot: '🤖 Kneidel 500', style: 'jet',    color: '#e9ecff', accent: '#ff2e63', mood: { income: 2, health: 2, car: 3, weapons: 4 } },
 ];
 
 RF.util = {
@@ -449,17 +457,27 @@ RF.util = {
     on(fn) { this.handlers.push(fn); }
     emit(type, data) { for (const h of this.handlers) h(type, data); }
 
-    // opts: { design, difficulty, demo }  demo = all 8 cars are AI (menu background)
+    // Playing together (js/live.js): each device moves only the cars it owns; one device leads. Alone, you own and lead everything.
+    own(c) { return !this.live || this.live.owns(c); }
+    get leads() { return !this.live || this.live.host; }
+    // opts: { design, difficulty, name, demo, live }  demo = all 8 cars are AI (menu background)
     start(opts = {}) {
-      this.opts = opts; this.demo = !!opts.demo; this.time = 0; this.bullets = []; this.winner = null; this.finished = 0;
+      this.opts = opts; this.demo = !!opts.demo; const L = (this.live = opts.live || null); this.time = 0; this.bullets = []; this.winner = null; this.finished = 0;
       this.diff = RF.difficulties[opts.difficulty] || RF.difficulties.normal;
       this.pace = RF.speeds[opts.speed] || 1;
       this.world = new RF.Track();
+      if (L) {
+        const kids = L.who.map((w) => w.c), rest = [...RF.cars.keys()].filter((d) => !kids.includes(d)).slice(0, 8 - kids.length), n = rest.length >> 1;
+        const ks = L.who.map((w, i) => Object.assign(this._car(RF.cars[w.c], i === L.me), { name: w.n, uid: w.u, human: true })), bs = rest.map((d) => this._car(RF.cars[d], false));
+        this.cars = [...ks, ...bs]; this.player = ks[L.me]; this._line([...bs.slice(0, n), ...ks, ...bs.slice(n)]); return;
+      }
       const mine = opts.design || 0, order = [mine, ...RF.cars.keys()].filter((v, i, a) => a.indexOf(v) === i);
       this.cars = order.map((d, i) => this._car(RF.cars[d], i === 0 && !this.demo));
       this.player = this.demo ? null : this.cars[0];
       // Player starts mid-grid so there are cars to chase and cars chasing.
-      const grid = [...this.cars.slice(1, 5), this.cars[0], ...this.cars.slice(5)];
+      this._line([...this.cars.slice(1, 5), this.cars[0], ...this.cars.slice(5)]);
+    }
+    _line(grid) {
       grid.forEach((c, i) => {
         const p = this.world.point(-4 - Math.floor(i / 2) * 4, i % 2 ? 55 : -55), s = this.world.at(p.ti);
         Object.assign(c, { x: p.x, y: p.y, a: s.ang, ti: p.ti, lap: -1 }); this._snap(c); c.ai.lane = c.ai.laneWant = p.lat;
@@ -468,7 +486,7 @@ RF.util = {
     }
     _car(design, isPlayer) {
       const lv = Object.fromEntries(RF.UPGRADE_KEYS.map((k) => [k, 1])), st = RF.statsFor(lv);
-      return { design, isPlayer, name: isPlayer ? 'YOU' : design.name, lv, st, hp: st.maxHp, coins: 0, earned: 0, wrecks: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, px: 0, py: 0, pa: 0,
+      return { design, isPlayer, human: isPlayer, shots: 0, name: isPlayer ? this.opts.name || 'YOU' : design.bot, lv, st, hp: st.maxHp, coins: 0, earned: 0, wrecks: 0, x: 0, y: 0, a: 0, vx: 0, vy: 0, px: 0, py: 0, pa: 0,
         ti: null, lap: 0, finish: 0, rank: 1, dead: false, out: false, place: 0, respawn: 0, invuln: 0, fireCd: 0, spikeCd: 0, bumpCd: 0, spin: 0, boost: 0, boostWait: 0, hurtT: 9, flash: 0, slip: 0, ai: RF.newBrain() };
     }
     _snap(c) { c.px = c.x; c.py = c.y; c.pa = c.a; }
@@ -485,7 +503,8 @@ RF.util = {
       if (p === 'battle') this.timer += dt; else this.timer -= dt;
       const sec = Math.ceil(this.timer);
       if (sec !== this._lastSec) { this._lastSec = sec; if (p !== 'battle') this.emit('second', sec); }
-      if (p !== 'battle' && this.timer <= 0) {
+      if (p !== 'battle' && this.timer <= 0 && !this.leads) this.timer = 0; // the leading device says when the next part starts
+      else if (p !== 'battle' && this.timer <= 0) {
         if (p === 'countdown') this._phase('race', C.RACE_TIME);
         else if (p === 'race') return this.demo ? this._pit() : this._timeUp();
         else if (p === 'pit') return this._arena();
@@ -497,19 +516,24 @@ RF.util = {
       this.world.update(dt, this);
       for (const c of this.cars) this._drive(c, dt, input);
       this._bumps(); this._bullets(dt); this._items(dt);
-      if (this.phase === 'race') { this._rank(); if (this.player && !this.player.out ? this.player.finish : this.cars.every((c) => c.finish || c.out)) return this._pit(); }
+      if (this.phase === 'race') { this._rank(); if (this._raceDone()) return this._pit(); }
       if (this.phase === 'battle' && this.timer > C.ARENA.SUDDEN_DEATH) {
         if (!this._sudden) { this._sudden = true; this.emit('sudden'); }
         for (const c of this.cars) if (!c.out) this.damage(c, 7 * dt, null, 'heat');
       }
     }
+    _raceDone() {
+      if (!this.live) return this.player && !this.player.out ? this.player.finish : this.cars.every((c) => c.finish || c.out);
+      if (!this.leads) return false; const kids = this.cars.filter((c) => c.human); if (kids.some((c) => c.finish)) this.timer = Math.min(this.timer, C.HURRY); return kids.every((c) => c.finish || c.out);
+    }
     score(c) { const S = C.SCORE; return (S.place[c.place - 1] || 0) + c.wrecks * S.wreck + Math.round(c.earned * S.coins); }
     // Everyone in finishing order. Cars still fighting have no place yet and come first.
     results() { return [...this.cars].sort((a, b) => (a.place || 0) - (b.place || 0) || b.wrecks - a.wrecks).map((c) => ({ car: c, place: c.place, wrecks: c.wrecks, coins: c.earned, score: c.place ? this.score(c) : null })); }
-    skipPit() { if (this.phase === 'pit') this.timer = Math.min(this.timer, 0.01); }
+    skipPit() { if (!this.live && this.phase === 'pit') this.timer = Math.min(this.timer, 0.01); }
 
     _drive(c, dt, input) {
       if (c.dead) { if (!c.out && (c.respawn -= dt) <= 0) this._respawn(c); return; }
+      if (!this.own(c)) return this._follow(c, dt);
       const inp = c.isPlayer && input ? input : RF.aiInput(c, this, dt), st = c.st;
       for (const k of ['invuln', 'fireCd', 'spikeCd', 'bumpCd', 'boost', 'boostWait', 'flash', 'spin']) if (c[k] > 0) c[k] -= dt;
       c.hurtT += dt;
@@ -553,7 +577,13 @@ RF.util = {
         if (c.quarter === 3 && q === 0) { c.lap++; if (c.lap >= C.LAPS && !c.finish && this.phase === 'race') { c.finish = ++this.finished; this.emit('finish', c); } else if (c.lap > 0) this.emit('lap', c); } else if (c.quarter === 0 && q === 3) c.lap--;
         c.quarter = q; c.prog = c.lap * this.world.n + c.ti;
       }
-      if (inp.fire && c.fireCd <= 0) this._shoot(c);
+      if (inp.fire && c.fireCd <= 0 && !(this.live && c.finish && this.phase === 'race')) this._shoot(c);
+    }
+    // A car driven on someone else's device: glide towards where they say it is, guessing ahead between messages.
+    _follow(c, dt) {
+      if (c.flash > 0) c.flash -= dt; const n = c.net; if (!n) return; n.age += dt; if (n.age < 0.4) { n.x += n.vx * dt; n.y += n.vy * dt; } else { n.vx *= 0.9; n.vy *= 0.9; }
+      c.vx = n.vx; c.vy = n.vy; const far = Math.hypot(n.x - c.x, n.y - c.y) > 260, k = far ? 1 : Math.min(1, 12 * dt); if (!far) { c.x += c.vx * dt; c.y += c.vy * dt; } c.x += (n.x - c.x) * k; c.y += (n.y - c.y) * k; c.a += U.angDiff(c.a, n.a) * Math.min(1, 14 * dt);
+      if (far) { c.ti = this.world.kind === 'track' ? this.world.nearest(c.x, c.y) : null; this._snap(c); } this.world.constrain(c); c.slip = 0;
     }
 
     // Bends a direction around the tires, rocks and TNT ahead. Obstacles too close together to fit between count as one.
@@ -580,8 +610,8 @@ RF.util = {
     }
 
     _shoot(c) {
-      c.fireCd = c.st.fireDelay;
-      let a = c.a, best = c.isPlayer ? 0.24 : 0.14; // small aim assist
+      c.fireCd = c.st.fireDelay; c.shots++;
+      let a = c.a, best = c.human ? 0.24 : 0.14; // small aim assist
       for (const o of this.cars) {
         if (o === c || o.dead) continue;
         const d = Math.hypot(o.x - c.x, o.y - c.y); if (d > 560) continue;
@@ -623,12 +653,12 @@ RF.util = {
     _bumps() {
       const R = C.CAR_RADIUS * 2, cs = this.cars;
       for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
-        const a = cs[i], b = cs[j]; if (a.dead || b.dead) continue;
+        const a = cs[i], b = cs[j]; if (a.dead || b.dead) continue; const A = this.own(a), B = this.own(b); if (!A && !B) continue;
         let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d >= R) continue;
         if (d < 0.01) { dx = 1; dy = 0; d = 1; }
-        const nx = dx / d, ny = dy / d, push = (R - d) / 2; a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+        const nx = dx / d, ny = dy / d, push = (R - d) / 2; if (A) { a.x -= nx * push; a.y -= ny * push; } if (B) { b.x += nx * push; b.y += ny * push; }
         const rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (rel <= 0) continue;
-        const imp = rel * 0.8; a.vx -= nx * imp; a.vy -= ny * imp; b.vx += nx * imp; b.vy += ny * imp;
+        const imp = rel * 0.8; if (A) { a.vx -= nx * imp; a.vy -= ny * imp; } if (B) { b.vx += nx * imp; b.vy += ny * imp; }
         if (rel > 170 && a.bumpCd <= 0 && b.bumpCd <= 0) {
           a.bumpCd = b.bumpCd = 0.5; this.emit('bump', { x: a.x + nx * 24, y: a.y + ny * 24, a, b });
           this.damage(a, 4, b, 'ram'); this.damage(b, 4, a, 'ram');
@@ -645,6 +675,7 @@ RF.util = {
           if (d > o.r + (RF.isSolid(o) ? C.CAR_RADIUS : 8)) continue;
           if (o.type === 'barrel') { this._explode(o, null); this.damage(c, 1e6, null, 'obstacle'); break; }
           if (o.type === 'health') { if (c.hp >= c.st.maxHp) continue; c.hp = Math.min(c.st.maxHp, c.hp + 25 + c.st.maxHp * 0.15); o.active = false; o.timer = 12; this.emit('heal', { car: c, x: o.x, y: o.y }); break; }
+          if (!this.own(c)) continue;
           if (o.type === 'oil') { if (c.spin <= 0 && Math.hypot(c.vx, c.vy) > 120 && !(c.oilT > this.time)) { c.spin = 0.55; c.oilT = this.time + 2; c.spinDir = Math.random() < 0.5 ? 1 : -1; this.emit('oil', c); } continue; }
           if (o.type === 'boost') { if (c.boost <= 0.6) { if (c.boost <= 0) this.emit('boost', c); c.boost = 1; c.vx += Math.cos(c.a) * 160; c.vy += Math.sin(c.a) * 160; } continue; }
           const nx = dx / d, ny = dy / d, into = -(c.vx * nx + c.vy * ny); c.x = o.x + nx * (o.r + C.CAR_RADIUS); c.y = o.y + ny * (o.r + C.CAR_RADIUS);
@@ -668,7 +699,7 @@ RF.util = {
       if (w.coins.some((c) => c.gone)) w.coins = w.coins.filter((c) => !c.gone);
     }
 
-    _pay(c, v) { c.coins += v; c.earned += v; }
+    _pay(c, v) { if (!this.own(c)) return; c.coins += v; c.earned += v; }
     cost(c, key) { return c.lv[key] >= C.MAX_LEVEL ? null : RF.upgradeCost(key, c.lv[key]); }
     buy(c, key) {
       if (!c || c.out || !RF.upgrades[key] || !['race', 'battle', 'pit', 'battleCountdown'].includes(this.phase)) return false;
@@ -683,6 +714,7 @@ RF.util = {
       if (!this.demo && this.alive <= 1) return;
       if (this.phase === 'race' && kind !== 'obstacle') amt *= C.RACE_DAMAGE;
       amt *= 1 - c.st.armor; if (c.isPlayer && by) amt *= this.diff.dmgToPlayer;
+      if (!this.own(c)) { if (by && amt < 1e4) { c.flash = 0.12; this.emit('damage', { car: c, amt, kind, by }); } return; } // the device that owns the car keeps its health
       c.hp -= amt; c.hurtT = 0; if (kind !== 'heat') c.flash = 0.12;
       if (by) { c.lastBy = by; c.lastByT = this.time; }
       this.emit('damage', { car: c, amt, kind, by });
@@ -690,7 +722,7 @@ RF.util = {
     }
 
     _wreck(c, by) {
-      c.hp = 0; c.dead = true; c.slip = 0; c.boost = c.spin = 0;
+      c.hp = 0; c.dead = true; c.wreckedBy = by && by !== c ? by : null; c.slip = 0; c.boost = c.spin = 0;
       if (by && by !== c) { by.wrecks++; this._pay(by, Math.round(C.WRECK_BONUS * by.st.income)); }
       const drop = Math.min(8, Math.floor((c.coins * 0.3) / C.COIN_VALUE)); c.coins -= drop * C.COIN_VALUE;
       for (let i = 0; i < drop; i++) {
@@ -701,8 +733,9 @@ RF.util = {
       if (this.demo) { c.respawn = C.RACE_RESPAWN; this.emit('wreck', { car: c, by }); return; }
       c.place = this.alive; c.out = true; if (this.phase === 'race') c.raceRank = c.place; this.emit('wreck', { car: c, by, final: true });
       if (c.isPlayer) this.emit('eliminated', c);
-      if (this.alive === 1) { this.winner = this.cars.find((k) => !k.out); this.winner.place = 1; this._phase('over', 0); this.emit('winner', this.winner); }
+      if (this.alive === 1 && this.leads) this._win(this.cars.find((k) => !k.out));
     }
+    _win(c) { if (this.phase === 'over') return; this.winner = c; c.out = c.dead = false; c.place = 1; this._phase('over', 0); this.emit('winner', c); }
 
     _respawn(c) {
       const s = this.world.at(c.ti); Object.assign(c, { dead: false, x: s.x, y: s.y, a: s.ang, vx: s.tx * 120, vy: s.ty * 120, hp: c.st.maxHp, invuln: 2, lastBy: null });
@@ -717,7 +750,7 @@ RF.util = {
     // The clock ran out: every car still on the track is out, last place first. If nobody finished, the best computer car wins.
     _timeUp() {
       this._rank(); const late = this.order.filter((c) => !c.out && !c.finish).reverse();
-      if (late.length === this.alive && late[late.length - 1].isPlayer && late.length > 1) late.splice(-2, 2, late[late.length - 1], late[late.length - 2]);
+      if (!this.live && late.length === this.alive && late[late.length - 1].isPlayer && late.length > 1) late.splice(-2, 2, late[late.length - 1], late[late.length - 2]);
       for (const c of late) { if (this.alive === 1) break; c.timeUp = true; this._wreck(c, null); }
       if (this.phase === 'race') this._pit();
     }
@@ -727,14 +760,14 @@ RF.util = {
       if (this.demo) return this.start(this.opts);
       for (const c of this.cars) { if (c.out) continue; c.bonus = C.PLACE_BONUS[c.rank - 1]; this._pay(c, c.bonus); c.raceRank = c.rank; if (c.dead) { c.dead = false; } }
       this._phase('pit', C.PIT_TIME);
-      for (const c of this.cars) if (!c.isPlayer && !c.out) for (let i = 0; i < 12; i++) RF.aiShop(c, this);
+      for (const c of this.cars) if (!c.isPlayer && !c.out && this.own(c)) for (let i = 0; i < 12; i++) RF.aiShop(c, this);
     }
 
     _arena() {
-      this.world = new RF.Arena(); this._sudden = false; const off = Math.random() * 6.28;
+      this.world = new RF.Arena(); this._sudden = false; const off = (this.live ? this.live.seed : Math.random()) * 6.28;
       const left = this.cars.filter((c) => !c.out); left.forEach((c, i) => {
         const a = off + (i / left.length) * Math.PI * 2;
-        Object.assign(c, { x: Math.cos(a) * 760, y: Math.sin(a) * 760, a: a + Math.PI, vx: 0, vy: 0, hp: c.st.maxHp, dead: false, ti: null, spin: 0, boost: 0, boostWait: 0, invuln: 1.5, lastBy: null, slip: 0, hurtT: 9 }); c.ai = RF.newBrain(); this._snap(c);
+        Object.assign(c, { x: Math.cos(a) * 760, y: Math.sin(a) * 760, a: a + Math.PI, vx: 0, vy: 0, hp: c.st.maxHp, dead: false, ti: null, spin: 0, boost: 0, boostWait: 0, invuln: 1.5, lastBy: null, slip: 0, hurtT: 9, net: null }); c.ai = RF.newBrain(); this._snap(c);
       });
       this._phase('battleCountdown', C.BATTLE_COUNTDOWN);
     }
@@ -892,8 +925,51 @@ RF.util = {
     stealth(c, a) { both(c, [[-10, 16], [-16, 23], [-30, 24], [-28, 20], [-18, 19]], '#1b1d25', '#0e0f15', 0.3); both(c, [[45, 0.4], [28, 4.6], [10, 6.8], [10, 5.4], [28, 3]], a, a, 0.2); both(c, [[-13, 23], [-15, 24.5], [2, 13], [1, 12]], a, a, 0.2); },
   };
 
+  // ---- Each car's character. under = sticks out from beneath the body, over = on top of it, live = moves every frame.
+  const tri = (c, x, y, tx, ty, w, f) => { const a = Math.atan2(ty - y, tx - x) + Math.PI / 2, dx = (Math.cos(a) * w) / 2, dy = (Math.sin(a) * w) / 2; c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(tx, ty); c.lineTo(x - dx, y - dy); c.closePath(); c.fillStyle = f; c.fill(); c.strokeStyle = 'rgba(6,6,10,.9)'; c.lineWidth = 0.7; c.stroke(); };
+  const two = (f) => { f(1); f(-1); };
+  const eyes = (c, x, y, k, col) => two((s) => { const p = [[x + 5 * k, (y + 0.5 * k) * s], [x - 1 * k, (y - 2.4 * k) * s], [x - 5 * k, (y + 2.6 * k) * s], [x, (y + 2.8 * k) * s]]; fill(c, p.map(([a, b]) => [x + (a - x) * 1.35, y * s + (b - y * s) * 1.5]), '#08080c', 0.5); glow(c, col, 2, () => fill(c, p, col, 0.4)); fill(c, [[x + 2.4 * k, (y + 0.6 * k) * s], [x - 0.4 * k, (y - 0.4 * k) * s], [x - 2.6 * k, (y + 1.2 * k) * s], [x, (y + 1.6 * k) * s]], '#0a0508', 0.2); });
+  const zig = (c, x0, y0, x1, y1, n, amp, sd) => { const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2; c.moveTo(x0, y0); for (let i = 1; i < n; i++) { const k = i / n, j = Math.sin(sd * 91.7 + i * 47.3) * amp; c.lineTo(x0 + (x1 - x0) * k + Math.cos(a) * j, y0 + (y1 - y0) * k + Math.sin(a) * j); } c.lineTo(x1, y1); };
+  const blob = (c, col, x, y, r) => c.drawImage(RF.art.puff(col), x - r, y - r, r * 2, r * 2);
+  const saw = (() => { let k; return () => { if (k) return k; let c; [k, c] = cvs(24 * RES, 24 * RES); c.scale(RES, RES); c.translate(12, 12); c.beginPath(); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; c.lineTo(Math.cos(a) * 7.6, Math.sin(a) * 7.6); c.lineTo(Math.cos(a + 0.42) * 11.4, Math.sin(a + 0.42) * 11.4); } c.closePath(); c.fillStyle = lin(c, -10, -10, 10, 10, '#ffffff', '#a4abb8', '#565c69'); c.fill(); c.strokeStyle = '#0a0a0e'; c.lineWidth = 0.8; c.stroke(); disc(c, 0, 0, 5.4, '#3a3e48'); disc(c, 0, 0, 3.6, '#ff8a1f'); for (let i = 0; i < 3; i++) disc(c, Math.cos((i * TAU) / 3) * 6.6, Math.sin((i * TAU) / 3) * 6.6, 0.9, '#22252c'); return k; }; })();
+  const LOOK = {
+    racer: { // fire dragon: wings, horns, spine, breathes fire
+      under(c) { two((s) => { fill(c, [[8, 12 * s], [0, 30 * s], [-10, 36.5 * s], [-13, 29 * s], [-22, 35.5 * s], [-25, 27 * s], [-36, 31 * s], [-30, 12 * s]], lin(c, 0, 10 * s, 0, 37 * s, '#7a0f16', '#e2301f', '#ff8a2a'), 0.6); c.strokeStyle = '#ffd23f'; c.lineWidth = 1.1; for (const [x, y] of [[-10, 36], [-22, 35], [-36, 30.5]]) { c.beginPath(); c.moveTo(4, 13 * s); c.quadraticCurveTo((x + 4) / 2 + 2, y * 0.8 * s, x, y * s); c.stroke(); } }); },
+      over(c) { for (let x = -16; x > -36; x -= 6) tri(c, x + 3, 0, x - 6, 0, 7, lin(c, 0, -4, 0, 4, '#fff1a8', '#ffb41f', '#b85a00')); two((s) => { c.beginPath(); c.moveTo(25, 4 * s); c.quadraticCurveTo(21, 14 * s, 6, 15.5 * s); c.quadraticCurveTo(17, 10 * s, 19, 3.5 * s); c.closePath(); c.fillStyle = lin(c, 24, 0, 6, 0, '#b88a4a', '#fff3cf'); c.fill(); c.strokeStyle = '#1a0a06'; c.lineWidth = 0.8; c.stroke(); }); eyes(c, 32, 3.8, 0.85, '#ffe93b'); },
+      live(c, t) { const f = 0.75 + 0.25 * Math.sin(t * 23) + 0.15 * Math.sin(t * 41); blob(c, '#ff5a1a', 53, 0, 10 * f); blob(c, '#ffd23f', 50, 0, 6.5 * f); blob(c, '#ffffff', 48, 0, 3 * f); } },
+    wedge: { // lightning: blade fins, glowing reactor, crackling bolts
+      under(c, col) { two((s) => { for (const [x, tx, ty] of [[-6, -26, 34], [-18, -42, 33], [-28, -56, 28]]) tri(c, x, 15 * s, tx, ty * s, 12, lin(c, 0, 14 * s, 0, 34 * s, shade(col, -0.35), '#fff6b0')); tri(c, 34, 14 * s, 55, 17 * s, 9, lin(c, 34, 0, 55, 0, '#2b2d6e', '#8fd0ff')); }); },
+      over(c) { eyes(c, 33, 9, 1, '#7fe8ff'); disc(c, -25, 0, 8.4, '#0b0c14'); c.strokeStyle = '#c9ccd6'; c.lineWidth = 1.5; c.beginPath(); c.arc(-25, 0, 7.4, 0, TAU); c.stroke(); },
+      live(c, t) { const k = (t * 14) | 0, p = 0.8 + 0.2 * Math.sin(t * 9); blob(c, '#4fc3ff', -25, 0, 12 * p); blob(c, '#ffffff', -25, 0, 5.5 * p); for (const [w, col] of [[2.6, 'rgba(70,170,255,.55)'], [1, '#f4fdff']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); two((s) => { zig(c, -44, 29 * s, 52, 16 * s, 9, 5, k + s); if ((k + s) % 3) zig(c, -25, 0, -30, 27 * s, 5, 3, k * 2 + s); }); c.stroke(); } } },
+    rocket: { // ice: crystals all round, frozen core
+      under(c) { const ice = (x, y, tx, ty, w) => { tri(c, x, y, tx, ty, w, lin(c, x, y, tx, ty, '#1d8fd8', '#9be7ff', '#ffffff')); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke(); }; two((s) => { ice(34, 14 * s, 41, 33 * s, 9); ice(42, 9 * s, 58, 14 * s, 8); ice(14, 13 * s, 7, 30 * s, 10); ice(2, 10 * s, -10, 25 * s, 9); ice(-20, 16 * s, -30, 36 * s, 12); ice(-34, 16 * s, -54, 33 * s, 12); }); ice(42, 0, 61, 0, 9); },
+      over(c) { eyes(c, 34, 7.5, 1, '#ffffff'); disc(c, -27, 0, 7.5, '#0c2c44'); c.strokeStyle = '#eafaff'; c.lineWidth = 1.2; c.beginPath(); c.arc(-27, 0, 7, 0, TAU); c.stroke(); },
+      live(c, t) { blob(c, '#6fdcff', -27, 0, 12 + Math.sin(t * 5) * 2); c.save(); c.translate(-27, 0); c.rotate(t * 1.6); c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i < 6; i++) { const x = Math.cos((i * TAU) / 6), y = Math.sin((i * TAU) / 6); c.moveTo(0, 0); c.lineTo(x * 6, y * 6); c.moveTo(x * 3.6 - y * 1.8, y * 3.6 + x * 1.8); c.lineTo(x * 4.6, y * 4.6); c.lineTo(x * 3.6 + y * 1.8, y * 3.6 - x * 1.8); } c.stroke(); c.restore(); for (const [x, y, o] of [[38, 28, 0], [-28, 32, 2], [54, 0, 4], [-28, -32, 3], [38, -28, 5]]) blob(c, '#ffffff', x, y, Math.max(0.1, 5 * Math.sin(t * 3 + o))); } },
+    truck: { // gator: long toothy snout, back plates, spiked tail
+      under(c, col) { const g = lin(c, 0, -14, 0, 14, shade(col, 0.35), col, shade(col, -0.45)); fill(c, M([[-34, 9], [-50, 6], [-61, 1.5]]), g, 0.6); for (let x = -40; x > -58; x -= 6) two((s) => tri(c, x, 5 * s, x - 5, 12 * s, 6, '#d9f59a')); two((s) => { for (let x = 39; x < 58; x += 4.6) tri(c, x, (15.5 - (x - 39) * 0.3) * s, x + 1.5, (21.5 - (x - 39) * 0.32) * s, 4.4, '#fffbe8'); }); for (const y of [-7, -2.4, 2.4, 7]) tri(c, 57, y, 61.8, y, 4, '#fffbe8'); fill(c, M([[36, 16.5], [48, 14.5], [56, 11.5], [59, 7]]), g, 1.6); },
+      over(c, col) { two((s) => { disc(c, 54, 5 * s, 1.7, '#0b2a10'); disc(c, 26, 12 * s, 6, shade(col, -0.35)); disc(c, 26.5, 12 * s, 4.6, '#ffe93b'); c.fillStyle = '#100a02'; c.beginPath(); c.ellipse(27, 12 * s, 3.8, 1.2, 0, 0, TAU); c.fill(); }); for (const y of [-5, 5]) for (let x = 47; x > 18; x -= 6) tri(c, x, y, x - 6, y, 5, shade(col, -0.4)); },
+      live(c, t) { const g = 0.5 + 0.5 * Math.sin(t * 4); two((s) => blob(c, '#ffe93b', 27, 12 * s, 6 + g * 3)); } },
+    bug: { // unicorn: golden horn, fairy wings, rainbow trail
+      under(c) { two((s) => { for (const [p, a, b] of [[[[8, 13], [6, 34], [-8, 37], [-18, 30], [-10, 13]], '#ffd6f3', '#b06bff'], [[[-10, 14], [-20, 31], [-34, 34], [-40, 25], [-28, 13]], '#c6f4ff', '#5aa8ff']]) { const q = p.map(([x, y]) => [x, y * s]); poly(c, q, 5); c.fillStyle = lin(c, 0, 12 * s, 0, 37 * s, a, b); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.stroke(); disc(c, (q[1][0] + q[2][0]) / 2, 28 * s, 2.6, '#fff'); } }); },
+      over(c) { tri(c, 34, 0, 61, 0, 9, lin(c, 0, -4, 0, 4, '#fff9d0', '#ffc91f', '#c27a00')); c.strokeStyle = '#fff'; c.lineWidth = 1; for (let x = 38; x < 56; x += 4.5) { const w = (61 - x) * 0.165; c.beginPath(); c.moveTo(x, -w); c.lineTo(x + 2.4, w * 0.8); c.stroke(); } eyes(c, 31, 10, 0.95, '#8ff3ff'); for (const [i, k] of ['#ff4b6e', '#ffb41f', '#ffe93b', '#4ed34a', '#2fc4ff', '#9a5cff'].entries()) { c.fillStyle = k; c.fillRect(-35, -6 + i * 2, 13, 2); } },
+      live(c, t, o) { const l = 14 + 26 * (o.power || 0); for (const [i, k] of ['#ff4b6e', '#ffb41f', '#ffe93b', '#4ed34a', '#2fc4ff', '#9a5cff'].entries()) { c.strokeStyle = k; c.globalAlpha = 0.75; c.lineWidth = 2.6; c.beginPath(); const y = -6.5 + i * 2.6; c.moveTo(-42, y); c.bezierCurveTo(-42 - l * 0.4, y + 3 * Math.sin(t * 12), -42 - l * 0.7, y - 3 * Math.sin(t * 12), -42 - l, y + 2 * Math.sin(t * 12 + 1)); c.stroke(); } c.globalAlpha = 1; for (const [x, y, q] of [[60, 0, 0], [-8, 32, 2], [-32, -29, 3], [-8, -32, 4], [-32, 29, 5]]) blob(c, '#ffffff', x, y, Math.max(0.1, 6 * Math.sin(t * 4 + q))); } },
+    muscle: { // cobra: hood, fangs, flicking tongue
+      under(c, col, acc) { two((s) => { fill(c, [[36, 14 * s], [24, 32 * s], [6, 36 * s], [-10, 30 * s], [-16, 16 * s]], lin(c, 0, 12 * s, 0, 36 * s, shade(col, -0.5), col, shade(col, 0.3)), 5); poly(c, [[36, 14 * s], [24, 32 * s], [6, 36 * s], [-10, 30 * s], [-16, 16 * s]], 5); c.strokeStyle = acc; c.lineWidth = 1.3; c.stroke(); for (const [x, r] of [[20, 2.6], [9, 3.6], [-3, 2.6]]) { disc(c, x, 28 * s, r, acc); disc(c, x, 28 * s, r * 0.5, '#140a24'); } tri(c, 40, 9 * s, 58, 6.5 * s, 6, lin(c, 40, 0, 58, 0, '#e8e2d0', '#ffffff')); }); },
+      over(c, col, acc) { eyes(c, 34, 11, 1.15, acc); },
+      live(c, t, o, d) { const l = 6 + 9 * Math.max(0, Math.sin(t * 6)), w = 2.5 * Math.sin(t * 19); c.strokeStyle = '#ff2e63'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(42, 0); c.quadraticCurveTo(46, w, 42 + l, w); c.moveTo(42 + l, w); c.lineTo(46 + l, w - 3); c.moveTo(42 + l, w); c.lineTo(46 + l, w + 3); c.stroke(); two((s) => blob(c, '#c6ff3d', 34, 11 * s, 6 + 2 * Math.sin(t * 5))); } },
+    buggy: { // saw blades front and side, angry tiger eyes
+      under(c) { two((s) => { c.strokeStyle = '#1a1c22'; c.lineWidth = 5; c.beginPath(); c.moveTo(30, 6 * s); c.lineTo(48, 13 * s); c.stroke(); c.strokeStyle = '#aab0bc'; c.lineWidth = 2.4; c.stroke(); for (const x of [6, 0, -6]) tri(c, x, 16 * s, x - 3, 30 * s, 6.5, lin(c, 0, 16 * s, 0, 30 * s, '#5a5f6c', '#ffffff')); }); },
+      over(c) { eyes(c, 33, 4.6, 0.95, '#ff2e2e'); },
+      live(c, t) { two((s) => { c.save(); c.translate(49, 13.5 * s); c.rotate(t * 17 * s); c.drawImage(saw(), -12, -12, 24, 24); c.restore(); }); if (((t * 12) | 0) % 3) two((s) => blob(c, '#ffd23f', 58, 15 * s, 4)); } },
+    jet: { // ghost jet: energy blades, scanner eye, plasma engines
+      under(c, col, acc) { two((s) => { tri(c, 24, 5 * s, 10, 24 * s, 12, lin(c, 0, 5 * s, 0, 24 * s, '#8d93a8', '#ffffff')); tri(c, -20, 20 * s, -50, 37 * s, 16, lin(c, 0, 18 * s, 0, 37 * s, '#b8bed0', acc)); }); },
+      over(c) { eyes(c, 30, 3.6, 0.9, '#ff2e63'); },
+      live(c, t) { const p = 0.7 + 0.3 * Math.sin(t * 8); c.lineCap = 'round'; for (const [w, k] of [[3.6, `rgba(255,46,99,${0.5 * p})`], [1.2, '#ffd3de']]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); two((s) => { c.moveTo(12, 10 * s); c.lineTo(-15, 25.5 * s); c.moveTo(-26, 24 * s); c.lineTo(-50, 37 * s); }); c.stroke(); } two((s) => { blob(c, '#ff2e63', -46, 6 * s, 11 * p + 2); blob(c, '#ffffff', -44, 6 * s, 4.5); }); blob(c, '#ff2e63', 38 + 6 * Math.sin(t * 5), 0, 6); } },
+  };
+
   function paint(d, lv) {
     const [k, c] = cvs(SW * RES, SH * RES), S = CARS[d.style], col = d.color, acc = d.accent; c.scale(RES, RES); c.translate(SW / 2, SH / 2); c.lineJoin = 'round';
+    LOOK[d.style].under(c, col, acc);
     if (S.arms) { c.strokeStyle = metal(c, 0, 18); c.lineWidth = 1.7; for (const [x, y] of S.wheels) for (const s of [1, -1]) { c.beginPath(); c.moveTo(x - 9, 5 * s); c.lineTo(x, y * s); c.lineTo(x + 8, 4 * s); c.stroke(); } }
     fill(c, M(S.base), '#101116', 1); c.save(); c.clip(); c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 0.6; for (let x = -80; x < 80; x += 2) { c.beginPath(); c.moveTo(x, -30); c.lineTo(x + 30, 30); c.stroke(); } c.restore(); poly(c, M(S.base), 1); c.strokeStyle = shade(acc, -0.1); c.lineWidth = 0.7; c.stroke();
     if (S.front) { const [x, w, h] = S.front; for (const s of [1, -1]) { fill(c, [[x + h, 3 * s], [x + h - 2, w * s], [x - 3, w * s], [x, 3 * s]], lin(c, 0, -w, 0, w, shade(col, 0.3), shade(col, -0.4)), 0.6); c.fillStyle = acc; c.fillRect(x - 4, w * s - 1, h + 4, 2); } }
@@ -922,22 +998,24 @@ RF.util = {
     glow(c, '#9fe4ff', 1.6, () => both(c, S.lamps, '#f4fdff', '#f4fdff', 0.3)); const [tx, t0, t1] = S.tail; glow(c, '#ff1430', 1.6, () => { c.fillStyle = '#ff4056'; for (const s of [1, -1]) c.fillRect(tx, s > 0 ? t0 : -t1, 1.6, t1 - t0); });
     if (S.bar != null) { c.fillStyle = '#0c0d11'; c.beginPath(); c.roundRect(S.bar - 2, -11, 4, 22, 1.2); c.fill(); glow(c, '#ffe9a0', 1.3, () => { for (let y = -8.5; y < 9; y += 4.25) disc(c, S.bar + 0.4, y, 1.4, '#fffbe0'); }); }
 
+    LOOK[d.style].over(c, col, acc);
     // Roof cannons: bigger with each WEAPONS level
     const L = 20 + lv * 1.3, th = 3.2 + lv * 0.22; for (const y of lv >= 7 ? [-10, 0, 10] : lv >= 4 ? [-7, 7] : [0]) { c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(-8, y - th / 2 + 2, L + 8, th); c.fillStyle = metal(c, y, th / 2); c.beginPath(); c.roundRect(-8, y - th / 2, L + 8, th, 0.8); c.fill(); c.fillStyle = '#16181e'; for (const x of [2, 6, 10]) c.fillRect(x, y - th / 2, 1.3, th); c.fillRect(L - 5, y - th / 2 - 0.9, 5, th + 1.8); c.fillStyle = acc; c.fillRect(L - 6.4, y - th / 2 - 0.4, 1.2, th + 0.8); }
     fill(c, M([[-3, 3], [-6, 5.5 + lv * 0.2], [-13, 5.5 + lv * 0.2], [-16, 3]]), lin(c, -12, -6, -6, 6, '#dfe3ea', '#5f6571', '#20232b'), 1); disc(c, -9.5, 0, 2.2, acc);
     return k;
   }
-  const wheel = (() => { let k; return () => { if (k) return k; let c; [k, c] = cvs(24 * RES, 14 * RES); c.scale(RES, RES); c.translate(12, 7); c.fillStyle = lin(c, 0, -5, 0, 5, '#4a4b52', '#1c1d21', '#050506'); c.beginPath(); c.roundRect(-9, -4.6, 18, 9.2, 2.2); c.fill(); c.strokeStyle = 'rgba(0,0,0,.85)'; c.lineWidth = 0.9; for (let x = -7.5; x < 9; x += 2.5) { c.beginPath(); c.moveTo(x, -4.6); c.lineTo(x + 1.4, 0); c.lineTo(x, 4.6); c.stroke(); } return k; }; })();
+  const wheel = (() => { const ks = []; return (f = 0) => { if (ks[f]) return ks[f]; let k, c; [k, c] = cvs(24 * RES, 14 * RES); ks[f] = k; c.scale(RES, RES); c.translate(12, 7); c.fillStyle = lin(c, 0, -5, 0, 5, '#4a4b52', '#1c1d21', '#050506'); c.beginPath(); c.roundRect(-9, -4.6, 18, 9.2, 2.2); c.fill(); c.strokeStyle = 'rgba(0,0,0,.85)'; c.lineWidth = 0.9; for (let x = -7.5 - f * 0.83; x < 9; x += 2.5) { c.beginPath(); c.moveTo(x, -4.6); c.lineTo(x + 1.4, 0); c.lineTo(x, 4.6); c.stroke(); } return k; }; })();
   const whiten = (s) => { const [k, c] = cvs(s.width, s.height); c.drawImage(s, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,240,220,.72)'; c.fillRect(0, 0, k.width, k.height); return k; };
 
   // o: { weapons, steer, flash, power 0..1 = exhaust flames, boost, t = clock }
   function drawCar(c, d, o = {}) {
     const lv = o.weapons || 1, key = d.name + lv, S = CARS[d.style], b = (cache[key] ||= paint(d, lv)), A = RF.art;
-    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.5; c.drawImage(A.puff(d.glow || d.color), -62, -42, 124, 84); // neon underglow
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.62 + 0.16 * Math.sin((o.t || 0) * 4); c.drawImage(A.puff(d.glow || d.color), -72, -50, 144, 100); // pulsing neon underglow
     if (o.power > 0.05) for (const [x, y] of S.exhaust) { const f = (o.boost ? 34 : 17) * o.power * (0.8 + 0.25 * Math.sin((o.t || 0) * 47 + y)); c.globalAlpha = 0.95; c.drawImage(A.puff(o.boost ? '#2f9dff' : '#ff6a1a'), x - f, y - 5, f * 1.35, 10); c.drawImage(A.puff('#fff3c0'), x - f * 0.5, y - 2.6, f * 0.75, 5.2); }
     c.restore();
-    for (const [x, y, k] of S.wheels) for (const s of [1, -1]) { c.save(); c.translate(x, y * s); if (x > 0) c.rotate((o.steer || 0) * 0.45); c.scale(k * 0.95, k * 0.85); c.drawImage(wheel(), -12, -7, 24, 14); c.restore(); }
+    for (const [x, y, k] of S.wheels) for (const s of [1, -1]) { c.save(); c.translate(x, y * s); if (x > 0) c.rotate((o.steer || 0) * 0.45); c.scale(k * 0.95, k * 0.85); c.drawImage(wheel(o.power > 0.1 ? ((o.t || 0) * 24 | 0) % 3 : 0), -12, -7, 24, 14); c.restore(); }
     c.drawImage(o.flash ? (cache[key + 'f'] ||= whiten(b)) : b, -SW / 2, -SH / 2, SW, SH);
+    c.save(); c.lineJoin = 'round'; LOOK[d.style].live(c, o.t || 0, o, d); c.restore();
   }
   RF.art.drawCar = drawCar;
 })();
@@ -1121,7 +1199,7 @@ RF.util = {
       if (c.isPlayer) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 4; g.setLineDash([12, 10]); g.lineDashOffset = -T * 30; disc(g, q.x, q.y, 58); g.stroke(); g.setLineDash([]); g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = '#ffd23f'; poly(g, [[82, 0], [66, -9], [70, 0], [66, 9]]); g.fill(); g.restore(); }
       g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.2; g.fillStyle = beam ||= A.lin(g, 40, 0, 230, 0, 'rgba(255,244,205,.9)', 'rgba(255,240,190,.25)', 'rgba(255,240,190,0)'); for (const s of [-1, 1]) { poly(g, [[42, 9 * s], [230, -8 * s], [230, 62 * s], [42, 17 * s]]); g.fill(); } g.restore();
       g.save(); g.translate(q.x + 10, q.y + 14); g.rotate(q.a); g.drawImage(A.spr.shadow.img, -62, -37, 124, 74); g.restore();
-      g.save(); g.translate(q.x, q.y); g.rotate(q.a); if (c.invuln > 0 && (T * 10 | 0) % 2) g.globalAlpha = 0.45; g.scale(1.12, 1.12); drawCar(g, c.design, { flash: c.flash > 0, weapons: c.lv.weapons, power: game.fighting ? U.clamp(Math.hypot(c.vx, c.vy) / 330, 0, 1) : 0.25, boost: c.boost > 0, t: T, steer: U.clamp(U.angDiff(c.pa, c.a) * 25, -1, 1) }); g.restore();
+      g.save(); g.translate(q.x, q.y); g.rotate(q.a); if (c.invuln > 0 && (T * 10 | 0) % 2) g.globalAlpha = 0.45; g.scale(1.22, 1.22); drawCar(g, c.design, { flash: c.flash > 0, weapons: c.lv.weapons, power: game.fighting ? U.clamp(Math.hypot(c.vx, c.vy) / 330, 0, 1) : 0.25, boost: c.boost > 0, t: T, steer: U.clamp(U.angDiff(c.pa, c.a) * 25, -1, 1) }); g.restore();
     }
     for (const p of parts) {
       const k = p.life / p.max; g.fillStyle = g.strokeStyle = p.col; g.globalAlpha = p.kind === 'smoke' ? k * 0.45 : Math.min(1, k * 1.6);
@@ -1132,7 +1210,7 @@ RF.util = {
     if (!game.demo) for (const [c, q] of shown) { // health bar above every car
       const bw = c.isPlayer ? 66 : 54, h = c.isPlayer ? 10 : 8, x = q.x - bw / 2, y = q.y - 62, k = U.clamp(c.hp / c.st.maxHp, 0, 1);
       g.fillStyle = INK; g.beginPath(); g.roundRect(x - 3, y - 3, bw + 6, h + 6, 6); g.fill(); g.fillStyle = k > 0.5 ? '#4ee06a' : k > 0.25 ? '#ffc61a' : '#ff3b4e'; if (k > 0) { g.beginPath(); g.roundRect(x, y, Math.max(3, bw * k), h, 3); g.fill(); }
-      label(c.name, q.x, y - 7, c.isPlayer ? 15 : 12, c.isPlayer ? '#ffd23f' : '#fff');
+      label(c.name, q.x, y - 7, c.human ? 16 : 11, c.isPlayer ? '#ffd23f' : c.human ? '#7dffa8' : '#cfd3df'); // you are yellow, other kids green, robots small and grey
     }
     for (const p of pops) { g.globalAlpha = Math.min(1, p.life * 2.5); label(p.txt, p.x, p.y, p.size * (p.life > 0.8 ? 1.25 : 1), p.col); } g.globalAlpha = 1; g.restore();
     if (!shade || shade.w !== W || shade.h !== H) { shade = { w: W, h: H }; const v = screen.createRadialGradient(W * 0.46, H * 0.44, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.56); v.addColorStop(0, 'rgba(255,236,190,.07)'); v.addColorStop(0.45, 'rgba(60,50,40,.05)'); v.addColorStop(1, 'rgba(8,10,22,.5)'); shade.f = v; } g.fillStyle = shade.f; g.fillRect(0, 0, W, H);
@@ -1146,7 +1224,7 @@ RF.util = {
     if (w.kind === 'track') { g.strokeStyle = '#a79fd6'; g.lineWidth = 210; g.stroke(geo.center); } else { g.fillStyle = '#8f7ad1'; disc(g, 0, 0, w.R); g.fill(); }
     for (const c of [...game.cars].reverse()) { if (c.dead) continue; g.fillStyle = c.isPlayer ? '#fff' : c.design.color; disc(g, c.x, c.y, (c.isPlayer ? 6 : 4) / s); g.fill(); if (c.isPlayer) { g.lineWidth = 2.5 / s; g.strokeStyle = INK; g.stroke(); } } g.restore();
     if (small) return; let yy = y + mh + 24; const list = w.kind === 'track' ? game.order : [...game.cars].sort((a, c) => a.out - c.out || c.wrecks - a.wrecks);
-    list.forEach((c, i) => { g.globalAlpha = c.out ? 0.4 : 1; g.fillStyle = c.isPlayer ? '#ffd23f' : 'rgba(36,26,69,.72)'; g.beginPath(); g.roundRect(x - 6, yy - 6, mw + 12, 22, 7); g.fill(); g.fillStyle = c.design.color; g.fillRect(x + 22, yy - 1, 12, 12); g.fillStyle = c.isPlayer ? INK : '#fff'; g.font = `12px ${FONT}`; g.textAlign = 'left'; g.fillText(c.out ? '✖' : w.kind === 'track' ? i + 1 : '', x + 4, yy + 10); g.fillText(c.name, x + 42, yy + 10); g.textAlign = 'right'; g.fillText(c.wrecks ? '💥' + c.wrecks : '', x + mw, yy + 10); yy += 25; }); g.globalAlpha = 1;
+    list.forEach((c, i) => { g.globalAlpha = c.out ? 0.4 : 1; g.fillStyle = c.isPlayer ? '#ffd23f' : 'rgba(36,26,69,.72)'; g.beginPath(); g.roundRect(x - 6, yy - 6, mw + 12, 22, 7); g.fill(); g.fillStyle = c.design.color; g.fillRect(x + 22, yy - 1, 12, 12); g.fillStyle = c.isPlayer ? INK : c.human ? '#7dffa8' : '#fff'; g.font = `12px ${FONT}`; g.textAlign = 'left'; g.fillText(c.out ? '✖' : w.kind === 'track' ? i + 1 : '', x + 4, yy + 10); g.fillText(c.name, x + 42, yy + 10); g.textAlign = 'right'; g.fillText(c.wrecks ? '💥' + c.wrecks : '', x + mw, yy + 10); yy += 25; }); g.globalAlpha = 1;
   }
   RF.view = { draw, onEvent, drawCar, toScreen };
 })();
@@ -1175,7 +1253,7 @@ RF.util = {
 
   const ui = (RF.ui = {
     touch: matchMedia('(pointer: coarse)').matches,
-    show(name) { if (name) $('feed').textContent = ''; for (const s of ['menu', 'pit', 'paused', 'end', 'board']) $(s).classList.toggle('hidden', s !== name); },
+    show(name) { if (name) $('feed').textContent = ''; for (const s of ['menu', 'pit', 'paused', 'end', 'board', 'room']) $(s).classList.toggle('hidden', s !== name); },
     playing(on) { $('hud').classList.toggle('hidden', !on); $('pause').classList.toggle('hidden', !on); $('touch').classList.toggle('hidden', !on || !ui.touch); if (!on) { $('feed').textContent = ''; $('big').textContent = ''; } },
     big(t) { const b = $('big'); b.textContent = ''; const s = document.createElement('span'); s.textContent = t; b.append(s); clearTimeout(bigT); bigT = setTimeout(() => (b.textContent = ''), 950); },
     feed(t) { const d = document.createElement('div'); d.textContent = t; const f = $('feed'); f.append(d, document.createElement('br')); while (f.childElementCount > 6) f.firstChild.remove(); setTimeout(() => { d.nextSibling?.remove(); d.remove(); }, 3000); },
@@ -1226,7 +1304,15 @@ RF.util = {
       const t = $(id); t.textContent = ''; const line = (tag, cells, me) => { const tr = document.createElement('tr'); if (me) tr.className = 'me'; for (const v of cells) { const c = document.createElement(tag); if (v?.color) { const i = document.createElement('i'); i.style.background = v.color; c.append(i, v.text); } else c.textContent = v; tr.append(c); } t.append(tr); };
       line('th', heads); for (const r of rows) line('td', r.cells, r.me);
     },
-    nick(t) { $('nick').classList.toggle('hidden', !t); $('nickName').textContent = t || ''; },
+    // list: RF.live.list(). Shows who is online on the menu, and who is ready in the waiting room.
+    people(list, on, up, set) {
+      const others = list.filter((p) => !p.me), w = $('who'), bold = (t) => { const b = document.createElement('b'); b.textContent = t; return b; }; $('together').classList.toggle('hidden', !on); w.classList.toggle('hidden', !on || !up); w.textContent = '';
+      const waiting = others.filter((p) => p.state === 'wait').map((p) => p.name).join(', '); w.classList.toggle('call', !!waiting);
+      if (waiting) w.append('🏁 ', bold(waiting), ` ${waiting.includes(',') ? 'are' : 'is'} waiting to race! Tap TOGETHER`); else if (others.length) w.append('🟢 Online now: ', bold(others.map((p) => p.name).join(', '))); else w.append('Nobody else is online yet');
+      const ul = $('roomList'), ready = list.filter((p) => p.state === 'wait'); ul.textContent = ''; for (const p of list) { const li = document.createElement('li'), i = document.createElement('i'), em = document.createElement('em'); if (p.state === 'wait') li.className = 'in'; i.style.background = RF.cars[p.car].color; em.textContent = { wait: '✅ Ready to race', race: '🏁 In a race now', solo: 'Playing alone' }[p.state] || 'On the menu'; li.append(i, p.name + (p.me ? ' (you)' : ''), em); ul.append(li); }
+      $('roomGo').disabled = !up || ready.length < 2; $('roomMsg').textContent = !up ? 'Connecting...' : ready.length < 2 ? 'Waiting for someone else. They need to open the game, type their name and tap TOGETHER.' : `${ready.length} players ready. Anyone can press Start!`; $('roomSet').textContent = set;
+    },
+    live(on) { document.body.classList.toggle('live', on); $('pausedTitle').textContent = on ? 'STILL RACING!' : 'PAUSED'; document.querySelector('#end .again').textContent = on ? 'PLAY AGAIN TOGETHER' : 'NEW GAME'; },
     results(game, name) {
       const p = game.player, n = (v) => v.toLocaleString('en-US'); $('endScore').textContent = `${name ? name + "'s" : 'Your'} score: ${n(game.score(p))}`;
       ui.table('endTable', ['', 'Name', 'Wrecks', 'Coins', 'Score'], game.results().map((r) => ({ me: r.car === p, cells: [r.place ? U.ordinal(r.place) : '...', { color: r.car.design.color, text: r.car === p ? name || 'YOU' : r.car.name }, r.wrecks, n(r.coins), r.place ? n(r.score) : 'still in'] })));
@@ -1236,19 +1322,20 @@ RF.util = {
       const n = (v) => v.toLocaleString('en-US'); $('boardMsg').textContent = msg || (list.length ? 'Everyone who played on this device' : 'Nobody yet. Type your name and play a game!');
       ui.table('boardTable', list.length ? ['', 'Name', 'Games', 'Wins', 'Best', 'Total'] : [], list.map((v, i) => ({ me: v.mine === name, cells: [['🥇', '🥈', '🥉'][i] || i + 1, v.name, v.games, v.wins, n(v.best), n(v.total)] }))); ui.show('board');
     },
+    showcar(save, t) { const c = $('showcar').getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 360); c.translate(325, 180); c.scale(4.5, 4.5); RF.view.drawCar(c, RF.cars[save.car], { weapons: 1, power: 0.8, t }); }, // moving car on the menu
     menu(save) {
-      const d = RF.cars[save.car]; $('carName').textContent = d.name; if (document.activeElement !== $('name')) $('name').value = save.name; const cv = $('showcar'), c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 640, 360); c.translate(330, 180); c.scale(5.2, 5.2); RF.view.drawCar(c, d, { weapons: 1, power: 0.8 });
+      const d = RF.cars[save.car]; $('carName').textContent = d.name; if (document.activeElement !== $('name')) $('name').value = save.name; ui.showcar(save, 0);
       [...$('diff').children].forEach((b) => { const on = b.dataset.k === save.difficulty; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       [...$('speed').children].forEach((b) => { const on = b.dataset.k === save.speed; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       [...$('steer').children].forEach((b) => { const on = b.dataset.k === save.steer; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); document.body.classList.toggle('touch', ui.touch);
-      $('stats').textContent = save.games ? `Games ${save.games} · Wins ${save.wins} · Best finish ${U.ordinal(save.best)} · Coins collected ${save.coins}` : '';
+      $('name').parentElement.classList.toggle('needname', !String(save.name).trim()); $('stats').textContent = save.games ? `Games ${save.games} · Wins ${save.wins} · Best finish ${U.ordinal(save.best)} · Coins collected ${save.coins}` : '';
     },
     init(on) {
       RF.UPGRADE_KEYS.forEach((k, i) => { const u = RF.upgrades[k], b = document.createElement('button'); b.className = 'up'; b.title = u.desc; b.setAttribute('aria-label', 'Upgrade ' + u.name); b.innerHTML = `<span class="ic">${u.icon}</span><span class="nm">${u.name}</span><span class="lv"></span><span class="pr"></span><kbd>${i + 1}</kbd>`; b.addEventListener('pointerdown', (e) => { e.preventDefault(); on.buy(k); }); $('shop').append(b); });
       for (const k in RF.difficulties) { const b = document.createElement('button'); b.dataset.k = k; b.textContent = RF.difficulties[k].name; b.onclick = () => on.difficulty(k); $('diff').append(b); }
       [...$('speed').children].forEach((b) => (b.onclick = () => on.speed(b.dataset.k)));
       [...$('steer').children].forEach((b) => (b.onclick = () => on.steer(b.dataset.k)));
-      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('ranks').onclick = $('endRanks').onclick = on.ranks; $('boardBack').onclick = on.ranksBack; $('name').addEventListener('input', () => on.name($('name').value)); $('name').addEventListener('change', on.nameDone); $('dice').onclick = on.dice; $('watch').onclick = () => ui.show(null);
+      $('prev').onclick = () => on.car(-1); $('next').onclick = () => on.car(1); $('play').onclick = on.play; $('mute').onclick = on.mute; $('pause').onclick = on.pause; $('resume').onclick = on.pause; $('pitGo').onclick = on.skip; $('ranks').onclick = $('endRanks').onclick = on.ranks; $('boardBack').onclick = on.ranksBack; $('name').addEventListener('input', () => on.name($('name').value)); $('name').addEventListener('change', on.nameDone); $('together').onclick = on.together; $('roomGo').onclick = on.roomGo; $('roomBack').onclick = on.home; $('watch').onclick = () => ui.show(null);
       document.querySelectorAll('.again').forEach((b) => (b.onclick = on.play)); document.querySelectorAll('.home').forEach((b) => (b.onclick = on.home));
       addEventListener('keydown', (e) => {
         if (e.target.tagName === 'INPUT') { if (e.code === 'Enter') e.target.blur(); return; }
@@ -1305,12 +1392,13 @@ RF.util = {
 </script>
 <script>
 // The shared rankings (Firebase Realtime Database, plain web requests). Only the website build switches it on.
-// Privacy: what a player types NEVER leaves the device. Online, each player is a made-up nickname stored as three
-// numbers (word, word, number), plus games, wins, best and total. The database rules refuse anything else.
+// Online, each player is a first name (letters only, up to 12) plus games, wins, best and total: Ari's choice 12/28/2026,
+// because only the family has the link. If the game ever goes public, go back to made-up nicknames.
+// Scores sent before that have a nickname stored as three numbers until that device opens the game again.
 (() => {
   const A = 'Turbo,Mighty,Cosmic,Speedy,Golden,Electric,Sneaky,Lucky,Thunder,Blazing,Frozen,Neon,Super,Mega,Jolly,Brave,Rocket,Shiny,Royal,Wild,Laser,Magic,Ninja,Sunny,Stormy,Dizzy,Crazy,Bouncy,Zippy,Flying,Hidden,Silver,Fearless,Jumbo,Clever,Happy,Atomic,Lightning,Funky,Epic'.split(',');
   const B = 'Tiger,Falcon,Panda,Dragon,Shark,Wolf,Cheetah,Eagle,Otter,Penguin,Rhino,Gecko,Koala,Lion,Moose,Panther,Dolphin,Fox,Badger,Bear,Yeti,Robot,Comet,Pickle,Waffle,Taco,Cactus,Wizard,Pirate,Knight,Unicorn,Phoenix,Raptor,Turtle,Hamster,Llama,Octopus,Puffin,Raccoon,Hawk'.split(',');
-  const KEY = 'race-fight-io.online', cfg = () => ({ key: document.body.dataset.onlineKey, db: document.body.dataset.onlineDb }), roll = (n) => (Math.random() * n) | 0;
+  const KEY = 'race-fight-io.online', cfg = () => ({ key: document.body.dataset.onlineKey, db: document.body.dataset.onlineDb });
   let me = null, token = '', until = 0, busy = null, again = false; try { me = JSON.parse(localStorage.getItem(KEY)); } catch {}
   const ask = async (url, method, body, form) => { const r = await fetch(url, { method, body, headers: body ? { 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' } : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined }); if (!r.ok) throw Object.assign(Error('online ' + r.status), { status: r.status }); return r.json(); };
 
@@ -1322,29 +1410,143 @@ RF.util = {
     const fresh = me?.uid !== r.localId; me = { uid: r.localId, refresh: r.refreshToken, sent: fresh ? {} : me.sent || {} }; keep(); token = r.idToken; until = Date.now() + (r.expiresIn - 120) * 1000; return token;
   }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} };
-  const pack = (p) => { const games = Math.min(1e5, p.games); return { a: p.a, b: p.b, n: p.n, games, wins: Math.min(p.wins, games), best: Math.min(5000, p.best), total: Math.min(games * 5000, p.total) }; };
+  const pack = (name, p) => { const games = Math.min(1e5, p.games); return { name: RF.cleanName(name) || 'Player', games, wins: Math.min(p.wins, games), best: Math.min(5000, p.best), total: Math.min(games * 5000, p.total) }; };
 
   const O = (RF.online = {
     get on() { return !!cfg().key && !!cfg().db; },
     nick: (p) => `${A[p.a] || 'Mystery'} ${B[p.b] || 'Racer'} ${p.n}`,
-    reroll(p) { p.a = roll(40); p.b = roll(40); p.n = 1 + roll(99); },
-    // Gives a player a nickname, and a numbered place online once they have really played (10 per device).
-    setup(p, players) { if (p.a == null) O.reroll(p); if (p.slot == null && p.games > 0) { const used = new Set(Object.values(players).map((x) => x.slot)); for (let i = 0; i < 10; i++) if (!used.has(i)) { p.slot = i; break; } } },
+    pass, get uid() { return me?.uid; },
+    // Gives a player a numbered place online once they have really played (10 per device).
+    setup(p, players) { if (p.slot == null && p.games > 0) { const used = new Set(Object.values(players).map((x) => x.slot)); for (let i = 0; i < 10; i++) if (!used.has(i)) { p.slot = i; break; } } },
     // Sends every score that changed. Safe to call any time; if offline, it just tries again next time.
     sync(players) {
       if (!O.on) return Promise.resolve(false); if (busy) { again = true; return busy; }
-      const todo = () => Object.values(players()).filter((p) => p.slot != null && p.games > 0).map((p) => [p.slot, pack(p)]);
+      const todo = () => Object.entries(players()).filter(([, p]) => p.slot != null && p.games > 0).map(([k, p]) => [p.slot, pack(k, p)]);
       busy = (async () => { do { again = false; if (!todo().length) break; const t = await pass(); for (const [slot, row] of todo()) { const s = JSON.stringify(row); if (me.sent[slot] === s) continue; await ask(`${cfg().db}/players/${me.uid}_${slot}.json?auth=${t}`, 'PUT', s); me.sent[slot] = s; keep(); } } while (again); return true; })().catch(() => false).finally(() => { busy = null; });
       return busy;
     },
-    // Everyone who has played (best 500 by total). Device names are added here only for this device's own players.
+    // Everyone who has played (best 500 by total). This device's own players are marked.
     async everyone(players) {
       const got = (await ask(`${cfg().db}/players.json?orderBy=%22total%22&limitToLast=500`, 'GET')) || {}, rows = new Map(), ok = (v) => Number.isFinite(v);
-      for (const [id, p] of Object.entries(got)) if (p && [p.a, p.b, p.n, p.games, p.wins, p.best, p.total].every(ok)) rows.set(id, { ...p, name: O.nick(p) });
-      for (const [name, p] of Object.entries(players)) if (p.games > 0) rows.set(me && p.slot != null ? `${me.uid}_${p.slot}` : 'here ' + name, { ...p, name: `${O.nick(p)} (${name})`, mine: name });
+      for (const [id, p] of Object.entries(got)) if (p && [p.games, p.wins, p.best, p.total].every(ok)) rows.set(id, { ...p, name: RF.cleanName(p.name) || O.nick(p) });
+      for (const [name, p] of Object.entries(players)) if (p.games > 0) rows.set(me && p.slot != null ? `${me.uid}_${p.slot}` : 'here ' + name, { ...p, name, mine: name });
       return [...rows.values()].sort((x, y) => y.total - x.total);
     },
   });
+})();
+</script>
+<script>
+// Playing together: who is online, the waiting room, and keeping one race in step on every device.
+// Each device drives its own car, so steering is instant. The first player still in the race is the "host": that device
+// also drives the robots and decides the phases, finishing order and winner. If the host leaves, the next player takes over.
+// Travels through the free Firebase database (tools/firebase-rules.json): first name, car and car positions. Nothing is kept.
+(() => {
+  const PH = ['countdown', 'race', 'pit', 'battleCountdown', 'battle', 'over'], now = () => performance.now(), num = (v) => (Number.isFinite(+v) ? +v : 0);
+  const clean = (RF.cleanName = (s) => String(s ?? '').replace(/[^\p{L} '-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12)); // letters only: no numbers, links or symbols
+
+  // ---- A small Firebase live connection (one web socket) ----
+  function Wire(db, pass, onUp) {
+    let ws, host = db, rn = 0, need = 0, buf = '', wait = 800, dead = false, up = false, timer; const acks = {}, listens = new Map(), gones = new Set();
+    const send = (a, b, cb) => { if (ws?.readyState !== 1) return; const r = ++rn; if (cb) acks[r] = cb; ws.send(JSON.stringify({ t: 'd', d: { r, a, b } })); };
+    const auth = async () => { const mine = ws, cred = await pass(); if (mine === ws) send('auth', { cred }, (r) => { if (r.s !== 'ok') return ws.close(); if (up) return; up = true; wait = 800; for (const p of gones) send('o', { p, d: null }); for (const p of listens.keys()) send('q', { p, h: '' }); onUp(true); }); };
+    const got = (m) => {
+      if (m.t === 'c') { if (m.d.t === 'h') auth().catch(() => ws.close()); else if (m.d.t === 'r') { host = db.replace(/\/\/.*/, '//' + m.d.d); ws.close(); } return; }
+      const d = m.d; if (d.r && acks[d.r]) { const f = acks[d.r]; delete acks[d.r]; return f(d.b); }
+      if (d.a === 'd' || d.a === 'm') { const p = d.b.p; for (const [k, f] of listens) if (p === k || p.startsWith(k + '/')) { const rest = p.slice(k.length + 1); if (d.a === 'd') f(rest, d.b.d); else for (const c in d.b.d) f(rest ? rest + '/' + c : c, d.b.d[c]); } }
+      if (d.a === 'ac') auth().catch(() => ws.close());
+    };
+    const open = () => {
+      if (dead) return; clearTimeout(timer); need = 0; buf = ''; const s = (ws = new WebSocket(`${host.replace(/^http/, 'ws')}/.ws?v=5&ns=${db.replace(/^https?:\/\//, '').split(/[.:]/)[0]}`));
+      s.onmessage = (e) => { if (s !== ws) return; if (need) { buf += e.data; if (--need) return; const t = buf; buf = ''; return got(JSON.parse(t)); } if (/^\d+$/.test(e.data)) { need = +e.data; return; } got(JSON.parse(e.data)); };
+      s.onclose = () => { if (s !== ws) return; if (up) { up = false; onUp(false); } for (const k in acks) delete acks[k]; timer = setTimeout(open, wait); wait = Math.min(15000, wait * 1.7); };
+    };
+    setInterval(() => { if (ws?.readyState === 1) ws.send('0'); }, 45000); open();
+    return { get up() { return up; }, get busy() { return ws?.bufferedAmount > 4000; }, wake() { if (!up && ws?.readyState !== 0) { wait = 800; open(); } }, set: (p, d) => send('p', { p, d }), gone(p) { gones.add(p); send('o', { p, d: null }); }, keep(p) { gones.delete(p); send('oc', { p, d: null }); }, listen(p, f) { listens.set(p, f); if (up) send('q', { p, h: '' }); }, unlisten(p) { listens.delete(p); send('n', { p }); } };
+  }
+
+  let wire = null, uid = '', here = {}, me = null, first = true, R = null; const seen = new Set();
+  const L = (RF.live = {
+    onlist() {}, ongo() {}, onlost() {}, onleft() {},
+    get up() { return !!wire?.up; }, get uid() { return uid; }, get racing() { return !!R; },
+    // Tell the family you're here. me = { name, car, state: menu | wait | solo | race }
+    async hello(next) {
+      me = { ...me, ...next }; if (!RF.online.on || !clean(me.name)) { if (wire && uid) wire.set('live/here/' + uid, null); return; }
+      if (!wire) { wire = Wire(document.body.dataset.onlineDb, async () => { const t = await RF.online.pass(); uid = RF.online.uid; return t; }, (up) => { if (up) { here = {}; first = true; wire.gone('live/here/' + uid); tell(); } L.onlist(); }); wire.listen('live/here', heard); setInterval(tell, 240000); }
+      tell(); L.onlist();
+    },
+    // Everyone online, you first: [{ uid, name, car, state, me }]
+    list: () => Object.entries(here).filter(([, p]) => p && typeof p === 'object' && clean(p.n)).map(([u, p]) => ({ uid: u, name: clean(p.n), car: RF.cars[p.c] ? p.c : 0, state: p.s, me: u === uid })).sort((a, b) => b.me - a.me || (a.name < b.name ? -1 : 1)),
+    // Start a race for everyone in the waiting room.
+    go(difficulty, speed) {
+      const who = L.list().filter((p) => p.state === 'wait' || p.me).slice(0, 8); if (!L.up || who.length < 2) return false;
+      const g = { id: uid.slice(0, 28) + '-' + Date.now().toString(36), who: who.map((p) => ({ u: p.uid, n: p.name, c: p.car })), d: difficulty, s: speed }; me.go = JSON.stringify(g); join(g, uid); return true;
+    },
+    leave() { if (!R) return; const r = R; R = null; wire.unlisten('live/race/' + r.id); wire.set(r.mine, null); wire.keep(r.mine); if (me) me.go = null; },
+    tick(game) {
+      if (!R || game.live !== R.api) return; const t = now();
+      if (t - R.last > 4000) return lost('You were away too long, so a robot took your car.'); R.last = t;
+      if (!wire.up) return lost('The internet connection was lost.'); // a robot has already taken your car
+      for (const w of R.who) if (w.u !== uid && !w.gone && (w.left || t - w.at > (w.heard ? 5000 : 10000))) { w.gone = true; const c = game.cars.find((k) => k.uid === w.u); c.human = false; c.ai = RF.newBrain(); if (!c.out) L.onleft(c); }
+      if (R.api.host) lists(game);
+      if (t >= R.next && !wire.busy) { R.next = t + 100; wire.set(R.mine, pack(game)); }
+    },
+  });
+  const tell = () => { if (wire?.up && me && clean(me.name) && !document.hidden) wire.set('live/here/' + uid, { n: clean(me.name), c: me.car, s: me.state, t: { '.sv': 'timestamp' }, ...(me.go ? { g: me.go } : {}) }); };
+  document.addEventListener('visibilitychange', () => { if (!wire) return; if (document.hidden) { if (!R) wire.set('live/here/' + uid, null); } else { wire.wake(); tell(); } });
+
+  function heard(path, d) {
+    const k = path.split('/'); if (!path) here = d || {}; else if (k.length === 1) { if (d == null) delete here[k[0]]; else here[k[0]] = d; } else if (here[k[0]]) { if (d == null) delete here[k[0]][k[1]]; else here[k[0]][k[1]] = d; }
+    for (const [u, p] of Object.entries(here)) { // has someone started a race with me in it?
+      if (!p?.g || u === uid || seen.has(p.g)) continue; seen.add(p.g); if (first) continue; let g; try { g = JSON.parse(p.g); } catch { continue; }
+      if (!Array.isArray(g.who) || !g.who.some((w) => w.u === uid)) continue;
+      if (me?.state === 'wait' || (R && R.boss === uid && u < uid && now() - R.t0 < 2500)) { if (R) L.leave(); join(g, u); } // two people pressed Start at once: everyone picks the same one
+    }
+    first = false; L.onlist();
+  }
+
+  function join(g, boss) {
+    const id = String(g.id).replace(/[^\w-]/g, '').slice(0, 60), t = now(), who = g.who.slice(0, 8).map((w) => ({ u: String(w.u), n: clean(w.n) || 'Player', c: RF.cars[w.c] ? w.c : 0, at: t }));
+    const api = { who, seed: [...id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) / 9973, me: who.findIndex((w) => w.u === uid), get lead() { return who.find((w) => !w.gone).u; }, get host() { return api.lead === uid; }, owns: (c) => { const w = c.uid && who.find((k) => k.u === c.uid); return w && !w.gone ? w.u === uid : api.host; } };
+    R = { id, boss, who, api, mine: `live/race/${id}/${uid}`, t0: t, last: t, next: 0, outs: [], fins: [] }; me.state = 'race'; tell(); wire.gone(R.mine);
+    L.ongo({ live: api, difficulty: RF.difficulties[g.d] ? g.d : 'easy', speed: RF.speeds[g.s] ? g.s : 'fast' });
+    wire.listen('live/race/' + id, (path, d) => { if (R?.id !== id) return; if (!path) for (const u in d || {}) message(u, d[u]); else message(path, d); });
+  }
+  function lost(why) { L.leave(); L.onlost(why); }
+
+  // ---- What one device tells the others, 10 times a second: phase | clock | finishers | knocked out | its cars ----
+  const slot = (g, c) => g.cars.indexOf(c);
+  function lists(g) { // the host keeps the official order
+    for (const c of g.cars.filter((k) => k.finish).sort((a, b) => a.finish - b.finish)) if (!R.fins.includes(slot(g, c))) R.fins.push(slot(g, c));
+    for (const c of g.cars.filter((k) => k.out).sort((a, b) => b.place - a.place)) { const s = slot(g, c); if (!R.outs.some((o) => +o[0] === s)) R.outs.push(`${s}${c.wreckedBy ? slot(g, c.wreckedBy) : '-'}${c.timeUp ? 1 : 0}`); }
+    order(g); if (g.phase !== 'over' && g.alive <= 1) g._win(g.cars.find((c) => !c.out) || g.cars[+R.outs[R.outs.length - 1][0]]);
+  }
+  const order = (g) => { R.fins.forEach((s, i) => (g.cars[s].finish = i + 1)); g.finished = Math.max(g.finished, R.fins.length); R.outs.forEach((o, i) => (g.cars[+o[0]].place = 8 - i)); };
+  function pack(g) {
+    const n = Math.round, cars = g.cars.filter((c) => R.api.owns(c)).map((c) => [slot(g, c), n(c.x), n(c.y), c.a.toFixed(2), n(c.vx), n(c.vy), Math.ceil(c.hp), RF.UPGRADE_KEYS.map((k) => c.lv[k].toString(36)).join(''), c.earned, c.coins, c.shots, (c.out ? 1 : 0) | (c.boost > 0 ? 2 : 0) | (c.invuln > 0 ? 4 : 0) | (c.timeUp ? 8 : 0) | (c.finish ? 16 : 0), c.lap, c.wreckedBy ? slot(g, c.wreckedBy) : -1].join(','));
+    return [PH.indexOf(g.phase), g.timer.toFixed(2), R.fins.join('.'), R.outs.join('.'), cars.join(';')].join('|');
+  }
+  function message(u, s) {
+    const w = R.who.find((k) => k.u === u), g = RF.game; if (!w || u === uid || w.gone || g.live !== R.api) return; if (s == null) { if (w.heard) w.left = true; return; } if (typeof s !== 'string') return;
+    w.heard = true; w.at = now(); const [ph, clock, fins, outs, cars] = s.split('|'), boss = R.api.lead === u, phase = num(ph);
+    if (boss) {
+      const ok = (x) => g.cars[x]; R.fins = fins ? fins.split('.').map(Number).filter(ok) : []; R.outs = outs ? outs.split('.').filter((o) => ok(o[0])) : [];
+      for (const s of R.fins) if (!g.cars[s].finish) { g.cars[s].finish = ++g.finished; g.emit('finish', g.cars[s]); }
+      for (const o of R.outs) { const c = g.cars[+o[0]]; if (!c.out) { c.timeUp = o[2] === '1'; g._wreck(c, g.cars[o[1]] || null); } } order(g);
+      for (let at = PH.indexOf(g.phase); at < phase && phase < 6; at = PH.indexOf(g.phase)) { if (phase === 5) { g._win(g.cars.find((c, i) => !R.outs.some((o) => +o[0] === i)) || g.cars[0]); break; } if (at === 0) g._phase('race', RF.config.RACE_TIME); else if (at === 1) g._pit(); else if (at === 2) g._arena(); else g._phase('battle', 0); }
+      if (PH[phase] === g.phase && Math.abs(g.timer - num(clock)) > 0.25) { g.timer = num(clock); if (g.phase === 'battle') g.world.t = g.timer; }
+    }
+    const same = phase > 2 === (g.world.kind === 'arena');
+    for (const row of (cars || '').split(';')) {
+      const v = row.split(','), c = g.cars[v[0]]; if (!c || v.length < 14 || R.api.owns(c) || !(c.uid === u || (boss && (!c.uid || R.who.find((k) => k.u === c.uid).gone)))) continue;
+      const f = num(v[11]); c.earned = num(v[8]); c.coins = num(v[9]);
+      if (f & 1) { if (!c.out && same) { c.timeUp = !!(f & 8); g._wreck(c, g.cars[v[13]] || null); } continue; } if (c.out || !same) continue;
+      if (f & 16 && !c.finish) { c.finish = ++g.finished; g.emit('finish', c); }
+      const lv = [...v[7]].map((x) => Math.min(10, Math.max(1, parseInt(x, 36) || 1))); if (lv.length === 5 && RF.UPGRADE_KEYS.some((k, i) => c.lv[k] !== lv[i])) { RF.UPGRADE_KEYS.forEach((k, i) => (c.lv[k] = lv[i])); c.st = RF.statsFor(c.lv); }
+      c.hp = num(v[6]); c.lap = num(v[12]); c.boost = f & 2 ? 0.25 : 0; c.invuln = f & 4 ? 0.25 : 0;
+      c.net = { x: num(v[1]) + num(v[4]) * 0.06, y: num(v[2]) + num(v[5]) * 0.06, a: num(v[3]), vx: num(v[4]), vy: num(v[5]), age: 0 };
+      const shots = num(v[10]), more = shots - c.shots; if (more > 0 && g.fighting) g._shoot(c); c.shots = shots;
+    }
+  }
 })();
 </script>
 <script>
@@ -1369,9 +1571,12 @@ RF.util = {
     // Leaderboard: add this game to the player's running total.
     const n = who() || 'Player', old = Object.hasOwn(save.players, n) ? save.players[n] : { games: 0, wins: 0, best: 0, total: 0 }, s = game.score(game.player);
     save.players = { ...save.players, [n]: { ...old, games: old.games + 1, wins: old.wins + (place === 1 ? 1 : 0), best: Math.max(old.best, s), total: old.total + s } }; RF.online.setup(save.players[n], save.players); store(); RF.online.sync(() => save.players); };
-  // The current player's entry, with a nickname ready. Entries that were typed but never played are dropped.
-  const mine = () => { const n = who() || 'Player'; for (const k in save.players) if (k !== n && !save.players[k].games) delete save.players[k]; if (!Object.hasOwn(save.players, n)) save.players = { ...save.players, [n]: { games: 0, wins: 0, best: 0, total: 0 } }; RF.online.setup(save.players[n], save.players); store(); return save.players[n]; };
-  const showNick = () => ui.nick(RF.online.on ? RF.online.nick(mine()) : '');
+  // Playing together: js/live.js knows who is online and starts races; this shows it.
+  const LV = RF.live, people = () => ui.people(LV.list(), RF.online.on, LV.up, `Level: ${RF.difficulties[save.difficulty].name} · Speed: ${{ slow: 'Slow', fast: 'Fast', super: 'Super Fast' }[save.speed]} (whoever presses Start picks)`);
+  const hello = (state) => LV.hello({ name: who(), car: save.car, ...(state ? { state } : {}) });
+  const room = async () => { if (!RF.cleanName(who())) { document.getElementById('name').focus(); return; } if (save.steer === 'tilt' && !ui.tilting) await steer('tilt'); if (mode === 'game') home(); hello('wait'); people(); ui.show('room'); };
+  LV.onlist = people; LV.ongo = (o) => { RF.count('played-together', 'Races played together', true); begin(o); };
+  LV.onleft = (c) => ui.feed(`${c.name} left. A robot is driving!`); LV.onlost = (why) => { home(); ui.feed(why); };
   const board = async () => {
     const me = who() || 'Player', here = Object.entries(save.players).filter(([, p]) => p.games > 0).map(([k, p]) => ({ ...p, name: k, mine: k })).sort((a, b) => b.total - a.total); if (!RF.online.on) return ui.board(here, me);
     const open = () => shown('board'); ui.board(here, me, 'Getting everyone...'); let all; try { await RF.online.sync(() => save.players); all = await RF.online.everyone(save.players); } catch {}
@@ -1391,39 +1596,44 @@ RF.util = {
     }
     if (type === 'second' && !out) { if (d > 0 && (game.phase === 'countdown' || game.phase === 'battleCountdown')) { ui.big(String(d)); S.play('beep'); } if (game.phase === 'race') { if (d <= 5 && d > 0) { ui.big(String(d)); S.play('beep'); } else if (d <= 10) S.play('tick'); if (d === 30) ui.feed('30 seconds left! Finish your laps or you are out!'); } }
     if (type === 'wreck' && !(out && !d.car.isPlayer && shown('end'))) ui.feed(d.car.timeUp ? `${d.car.name} ran out of time!` : d.by ? `${d.by.name} wrecked ${d.car.name}!` : `${d.car.name} crashed! ${d.car.isPlayer ? '' : 'Out!'}`);
-    if (type === 'finish' && !d.isPlayer && d.finish === 1) ui.feed(`${d.name} finished first! Get to the line!`);
+    if (type === 'finish' && game.live && d.isPlayer) { ui.big('FINISHED!'); ui.feed('You made it! Waiting for the others...'); S.play('win'); }
+    else if (type === 'finish' && game.live && d.human) ui.feed(`${d.name} finished!${game.player.finish || out ? '' : ` ${RF.config.HURRY} seconds left, get to the line!`}`);
+    else if (type === 'finish' && !d.isPlayer && d.finish === 1) ui.feed(`${d.name} finished first! Get to the line!`);
     if (type === 'sudden') { ui.big('SUDDEN DEATH!'); S.play('go'); }
     if (type === 'buy' && d.car.isPlayer) ui.bought(d.key, true); if (type === 'nobuy') ui.bought(d, false);
     if (type === 'eliminated') { S.play('lose'); record(d.place); ui.end(game, false, who()); }
     if (type === 'winner') { if (d.isPlayer) { S.play('win'); record(1); ui.end(game, true, who()); } else if (shown('board')) ui.results(game, who()); else ui.end(game, false, who()); }
+    if (type === 'winner' && game.live) { const g = game.live; setTimeout(() => { if (game.live === g && shown('end')) ui.results(game, who()); }, 900); } // the last coins arrive a moment later
     if (type === 'wreck' && out && !d.car.isPlayer) ui.results(game, who());
   });
 
   // Tilt needs the player's OK on an iPad each time the page opens, and some places block it: fall back to thumbs.
   const steer = async (k) => { save.steer = k; ui.menu(save); if (k !== 'tilt') { ui.note(''); await ui.tilt(false); return store(); } store(); ui.note('Checking tilt...'); if (await ui.tilt(true)) ui.note('Tilt is on! Lean the iPad to steer.'); else { save.steer = 'thumb'; ui.menu(save); ui.note("Tilt isn't working here, so your left thumb steers. On an iPad, tilt needs Safari, not the Claude app."); } store(); };
   RF.watchStats(game, save, () => mode === 'game');
-  const play = async () => { if (save.steer === 'tilt' && !ui.tilting) await steer('tilt'); begin(); };
-  const begin = () => { mode = 'game'; paused = false; recorded = false; acc = 0; ui.resetInput(); ui.show(null); ui.playing(true); game.start({ design: save.car, difficulty: save.difficulty, speed: save.speed }); };
-  const home = () => { mode = 'menu'; paused = false; ui.playing(false); ui.menu(save); ui.show('menu'); RF.audio.mood('menu'); game.start({ demo: true, design: save.car }); };
+  const play = async () => { if (game.live && mode === 'game') return room(); if (save.steer === 'tilt' && !ui.tilting) await steer('tilt'); begin(); };
+  const begin = (o) => { ui.live(!!o); if (!o) hello('solo'); mode = 'game'; paused = false; recorded = false; acc = 0; ui.resetInput(); ui.show(null); ui.playing(true); game.start({ design: save.car, difficulty: save.difficulty, speed: save.speed, name: who(), ...o }); };
+  const home = () => { LV.leave(); ui.live(false); hello('menu'); mode = 'menu'; paused = false; ui.playing(false); ui.menu(save); ui.show('menu'); RF.audio.mood('menu'); game.start({ demo: true, design: save.car }); };
   const canPause = () => mode === 'game' && !game.player.out && game.phase !== 'over';
-  const setPause = (p) => { if (p === paused || (p && !canPause())) return; paused = p; ui.resetInput(); ui.show(p ? 'paused' : null); if (!p) ui.level(); if (!p && game.phase === 'pit') ui.pit(game); };
+  const setPause = (p) => { if (game.live) return; if (p === paused || (p && !canPause())) return; paused = p; ui.resetInput(); ui.show(p ? 'paused' : null); if (!p) ui.level(); if (!p && game.phase === 'pit') ui.pit(game); };
   ui.init({
-    play, home, name: (v) => { save.name = v; store(); }, nameDone: showNick, dice: () => { RF.online.reroll(mine()); store(); showNick(); RF.online.sync(() => save.players); }, ranks: board, ranksBack: () => { if (mode === 'menu') { ui.menu(save); ui.show('menu'); } else ui.end(game, game.winner === game.player, who()); }, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => setPause(!paused), blur: () => setPause(true), skip: () => game.skipPit(),
-    enter: () => { if (mode === 'menu') play(); else if (paused) setPause(false); else if (game.phase === 'pit') game.skipPit(); else if (game.player.out || game.phase === 'over') play(); },
-    car: (n) => { save.car = (save.car + n + RF.cars.length) % RF.cars.length; store(); ui.menu(save); }, difficulty: (k) => { save.difficulty = k; store(); ui.menu(save); },
+    play, home, name: (v) => { save.name = v; store(); }, nameDone: () => { ui.menu(save); hello(); }, together: room, roomGo: () => LV.go(save.difficulty, save.speed), ranks: board, ranksBack: () => { if (mode === 'menu') { ui.menu(save); ui.show('menu'); } else ui.end(game, game.winner === game.player, who()); }, steer, speed: (k) => { save.speed = k; store(); ui.menu(save); }, inGame: () => mode === 'game', buy: (k) => { if (mode === 'game' && !paused) game.buy(game.player, k); }, pause: () => { if (!game.live) return setPause(!paused); if (!canPause()) return; if (!shown('paused')) return ui.show('paused'); ui.show(null); if (game.phase === 'pit') ui.pit(game); }, blur: () => setPause(true), skip: () => game.skipPit(),
+    enter: () => { if (mode === 'menu') play(); else if (game.live) return; else if (paused) setPause(false); else if (game.phase === 'pit') game.skipPit(); else if (game.player.out || game.phase === 'over') play(); },
+    car: (n) => { save.car = (save.car + n + RF.cars.length) % RF.cars.length; store(); ui.menu(save); hello(); }, difficulty: (k) => { save.difficulty = k; store(); ui.menu(save); },
     mute: () => { save.muted = !save.muted; store(); RF.audio.setMuted(save.muted); ui.muteIcon(save.muted); },
   });
   RF.audio.setMuted(save.muted); ui.muteIcon(save.muted); home();
-  // Scores saved on this device before the shared list existed get a nickname and join it now.
-  if (RF.online.on) { for (const k in save.players) RF.online.setup(save.players[k], save.players); showNick(); RF.online.sync(() => save.players); }
+  // Scores saved on this device before the shared list existed join it now.
+  if (RF.online.on) { for (const k in save.players) RF.online.setup(save.players[k], save.players); RF.online.sync(() => save.players); }
 
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; const D = RF.config.STEP;
     if (!paused) {
-      acc += dt * (mode === 'game' && game.player.out && game.phase !== 'over' ? 2.5 : 1); // speed up a little once you're out
+      acc += dt * (mode === 'game' && game.player.out && !game.live && game.phase !== 'over' ? 2.5 : 1); // speed up a little once you're out
       const inp = mode === 'game' ? ui.input(game.player) : null; while (acc >= D) { game.update(D, inp); acc -= D; }
     }
+    if (game.live) LV.tick(game);
     RF.view.draw(game, paused ? 0 : dt, acc / D, !paused);
+    if (mode === 'menu' && shown('menu')) ui.showcar(save, now / 1000);
     if (mode === 'game') { ui.hud(game); const p = game.player; RF.audio.engine(Math.hypot(p.vx, p.vy), !paused && !p.dead && (game.fighting || game.phase === 'countdown')); } else RF.audio.engine(0, false);
     RF.audio.music(!paused); requestAnimationFrame(frame);
   }
